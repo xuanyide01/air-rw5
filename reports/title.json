@@ -1,0 +1,73 @@
+{
+  "engine": "Prototype / LucaSystem (AIR Steam v1.2.1.4)",
+  "titleBgm": {
+    "archive": "files/music/MUSIC.PAK",
+    "entry": "trk07",
+    "id": 100006,
+    "title": "夏影 -summer lights-",
+    "targetBitrate": "48k opus",
+    "scope": "Plays ONLY on TITLE and TITLE_SUB (screens directly reachable from Title); strictly silent in GAME/menu."
+  },
+  "titleStages": [
+    {
+      "stage": 0,
+      "asset": "SYSCG.PAK:title1a",
+      "condition": "Initial default before clearing Dream",
+      "flagId": null,
+      "buttons": {
+        "button1": "newgame_active (opens Scenario Select: DREAM active, SUMMER/AIR/初空之章 disabled)",
+        "load": "load_active",
+        "gallery": "gallery_active (secondary hub: CG鉴赏 / OP动画 / 章节选择)",
+        "options": "options_active"
+      }
+    },
+    {
+      "stage": 1,
+      "asset": "SYSCG.PAK:title2a",
+      "condition": "Dream cleared (0x2f26)",
+      "flagId": "0x2f26",
+      "buttons": {
+        "button1": "selectstory_active (opens Scenario Select: DREAM + SUMMER active)"
+      }
+    },
+    {
+      "stage": 2,
+      "asset": "SYSCG.PAK:title3a",
+      "condition": "Summer cleared (0x2f27)",
+      "flagId": "0x2f27",
+      "buttons": {
+        "button1": "startair_active (opens Scenario Select: DREAM + SUMMER + AIR active)"
+      }
+    },
+    {
+      "stage": 3,
+      "asset": "SYSCG.PAK:title4a",
+      "condition": "Air cleared (0x2f28 / 0x2f38)",
+      "flagId": "0x2f28",
+      "buttons": {
+        "button1": "selectstory_active (opens Scenario Select: DREAM + SUMMER + AIR + 初空之章 all active)"
+      }
+    }
+  ],
+  "uiSources": {
+    "SYSCG.PAK": [
+      "title1a",
+      "title2a",
+      "title3a",
+      "title4a",
+      "logo0",
+      "title_menu",
+      "scenario_menu_zc",
+      "title_arrow",
+      "scenario_bg",
+      "CGM_BG0",
+      "MCM_BG1"
+    ],
+    "PARTS.PAK": [
+      "MWIN1280_0",
+      "MWIN1280_1",
+      "SELWIN",
+      "system_menu_bg"
+    ]
+  }
+}

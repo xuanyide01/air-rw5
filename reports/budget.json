@@ -1,0 +1,58 @@
+{
+  "capBytes": 25000000,
+  "entryCap": 4100,
+  "breakdown": {
+    "backgrounds_BGCG": {
+      "count": 133,
+      "bytes": 2289801
+    },
+    "eventCGs_EVENTCG": {
+      "count": 164,
+      "bytes": 2694367
+    },
+    "otherCGs_OTHCG": {
+      "count": 117,
+      "bytes": 548433
+    },
+    "sprites_CHARCG": {
+      "count": 501,
+      "bytes": 6867921
+    },
+    "uiAssets": {
+      "count": 39,
+      "bytes": 299738
+    },
+    "storyAndGraph": {
+      "count": 810,
+      "bytes": 5132596
+    },
+    "subsetFont": {
+      "count": 1,
+      "bytes": 916432
+    },
+    "titleBgm_trk07": {
+      "count": 1,
+      "bytes": 1220727
+    },
+    "openingVideoAndAudio": {
+      "count": 762,
+      "bytes": 8230265
+    },
+    "excluded_MANUAL_SE_VOICE": {
+      "count": 0,
+      "bytes": 0
+    },
+    "estimatedCodeAndZipOverhead": {
+      "bytes": 250000
+    }
+  },
+  "estimatedRawTotalBytes": 28450280,
+  "estimatedTotalBytes": 28450280,
+  "estimatedEntries": 2540,
+  "withinEntryCap": true,
+  "degradeOrderIfExceeded": [
+    "1. OP frames (6fps 384x216 q52 -> q44 / 5fps)",
+    "2. CG/BG JPEG quality (q58 -> q48)",
+    "3. Sprite palette quantization (256-color -> 128-color RGBA palette)"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "font": "AIRWatchText",
+  "source": "C:\\Windows\\Fonts\\NotoSansSC-VF.ttf",
+  "instancedAxis": {
+    "wght": 400
+  },
+  "desubroutinize": true,
+  "hinting": false,
+  "codepoints": 3232,
+  "glyphs": 3233,
+  "missingChars": [],
+  "fontBytes": 916432,
+  "path": "/common/air-text.ttf"
+}

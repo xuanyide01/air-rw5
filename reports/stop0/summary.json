@@ -1,0 +1,1333 @@
+{
+  "engine": "LucaSystem (Steam AIR 1.2.1.4)",
+  "verifiedEntriesCount": 24,
+  "verifiedEntries": [
+    {
+      "archive": "BGCG",
+      "id": 1,
+      "name": "bg001",
+      "magic": "CZ4",
+      "size": [
+        1280,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "BGCG",
+      "id": 2,
+      "name": "bg001n",
+      "magic": "CZ4",
+      "size": [
+        1280,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "BGCG",
+      "id": 3,
+      "name": "bg001y",
+      "magic": "CZ4",
+      "size": [
+        1280,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "BGCG",
+      "id": 23,
+      "name": "bg007n1o",
+      "magic": "CZ4",
+      "size": [
+        1280,
+        720
+      ],
+      "parent_id": 22,
+      "composed_from": 22,
+      "ok": true
+    },
+    {
+      "archive": "CHARCG",
+      "id": 10001,
+      "name": "cghh01",
+      "magic": "CZ4",
+      "size": [
+        1016,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "CHARCG",
+      "id": 10003,
+      "name": "cghh02",
+      "magic": "CZ4",
+      "size": [
+        1016,
+        720
+      ],
+      "parent_id": 10001,
+      "composed_from": 10001,
+      "ok": true
+    },
+    {
+      "archive": "CHARCG",
+      "id": 10011,
+      "name": "cghi11",
+      "magic": "CZ4",
+      "size": [
+        1016,
+        720
+      ],
+      "parent_id": 10007,
+      "composed_from": 10007,
+      "ok": true
+    },
+    {
+      "archive": "CHARCG",
+      "id": 10365,
+      "name": "cgmz10",
+      "magic": "CZ4",
+      "size": [
+        1016,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "EVENTCG",
+      "id": 1008,
+      "name": "fgka02a",
+      "magic": "CZ4",
+      "size": [
+        1280,
+        960
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "EVENTCG",
+      "id": 1009,
+      "name": "fgka02b",
+      "magic": "CZ4",
+      "size": [
+        1280,
+        960
+      ],
+      "parent_id": 1008,
+      "composed_from": 1008,
+      "ok": true
+    },
+    {
+      "archive": "EVENTCG",
+      "id": 1034,
+      "name": "fgkn01b",
+      "magic": "CZ4",
+      "size": [
+        1280,
+        960
+      ],
+      "parent_id": 1033,
+      "composed_from": 1033,
+      "ok": true
+    },
+    {
+      "archive": "OTHCG",
+      "id": 25001,
+      "name": "aug_01",
+      "magic": "CZ3",
+      "size": [
+        200,
+        200
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "OTHCG",
+      "id": 25032,
+      "name": "bg061_1",
+      "magic": "CZ3",
+      "size": [
+        1280,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "SYSCG",
+      "id": 60048,
+      "name": "title1a",
+      "magic": "CZ3",
+      "size": [
+        1280,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "SYSCG",
+      "id": 60049,
+      "name": "title2a",
+      "magic": "CZ3",
+      "size": [
+        1280,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "SYSCG",
+      "id": 60050,
+      "name": "title3a",
+      "magic": "CZ3",
+      "size": [
+        1280,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "SYSCG",
+      "id": 60051,
+      "name": "title4a",
+      "magic": "CZ3",
+      "size": [
+        1280,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "SYSCG",
+      "id": 60028,
+      "name": "logo0",
+      "magic": "CZ1",
+      "size": [
+        1280,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "SYSCG",
+      "id": 60041,
+      "name": "scenario_bg",
+      "magic": "CZ3",
+      "size": [
+        1280,
+        720
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "PARTS",
+      "id": 64104,
+      "name": "MWIN1280_0",
+      "magic": "CZ1",
+      "size": [
+        416,
+        80
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "PARTS",
+      "id": 64302,
+      "name": "SELWIN",
+      "magic": "CZ1",
+      "size": [
+        1280,
+        222
+      ],
+      "parent_id": 0,
+      "composed_from": null,
+      "ok": true
+    },
+    {
+      "archive": "MUSIC",
+      "id": 100022,
+      "name": "trk23",
+      "magic": "OggS/vorbis",
+      "bytes": 7904943,
+      "ok": true
+    },
+    {
+      "archive": "MUSIC",
+      "id": 100001,
+      "name": "trk02",
+      "magic": "OggS/vorbis",
+      "bytes": 3842024,
+      "ok": true
+    },
+    {
+      "archive": "MUSIC",
+      "id": 100028,
+      "name": "trk27",
+      "magic": "OggS/vorbis",
+      "bytes": 2462312,
+      "ok": true
+    }
+  ],
+  "chineseSource": {
+    "kind": "Embedded UTF-16LE in 3rd language slot of every MESSAGE & SELECT opcode in SCRIPT.PAK",
+    "missingZhMessages": 0,
+    "controlTokens": {
+      "@speaker@": 26266,
+      "$d": 53,
+      "$w": 18,
+      "$A": 5,
+      "$n": 4
+    },
+    "sampleLines": [
+      {
+        "scene": "seen163",
+        "ofs": 1422,
+        "zh": "………"
+      },
+      {
+        "scene": "seen163",
+        "ofs": 1472,
+        "zh": "……"
+      },
+      {
+        "scene": "seen163",
+        "ofs": 1514,
+        "zh": "…"
+      },
+      {
+        "scene": "seen163",
+        "ofs": 1636,
+        "zh": "醒来时……好刺眼。"
+      },
+      {
+        "scene": "seen163",
+        "ofs": 1728,
+        "zh": "身处于光芒之中。"
+      }
+    ],
+    "varstrCount": 96,
+    "varstrSamples": [
+      {
+        "scene": "seen163",
+        "id": 201,
+        "jp": "7月16日（日）／？",
+        "en": "July 16th (Sun) / ?",
+        "zh": "7月16日（星期日）／？"
+      },
+      {
+        "scene": "seen163",
+        "id": 202,
+        "jp": "7月17日（月）／鳥",
+        "en": "July 17th (Mon) / Bird",
+        "zh": "7月17日（星期一）／鸟"
+      },
+      {
+        "scene": "seen163",
+        "id": 203,
+        "jp": "7月17日（月）／そら",
+        "en": "July 17th (Mon) / Sora",
+        "zh": "7月17日（星期一）／小空"
+      },
+      {
+        "scene": "seen163",
+        "id": 204,
+        "jp": "7月18日（火）／そら",
+        "en": "July 18th (Tue) / Sora",
+        "zh": "7月18日（星期二）／小空"
+      },
+      {
+        "scene": "seen163",
+        "id": 205,
+        "jp": "7月19日（水）／そら",
+        "en": "July 19th (Wed) / Sora",
+        "zh": "7月19日（星期三）／小空"
+      },
+      {
+        "scene": "seen170",
+        "id": 201,
+        "jp": "",
+        "en": "",
+        "zh": ""
+      }
+    ]
+  },
+  "scriptInventory": {
+    "sceneCount": 26,
+    "totalMessages": 49025,
+    "totalChoices": 124,
+    "totalChoiceItems": 266,
+    "totalEndings": 34,
+    "scenes": [
+      {
+        "scene": "seen163",
+        "commands": 8188,
+        "messages": 2441,
+        "choices": 6,
+        "endings": 2,
+        "movies": []
+      },
+      {
+        "scene": "seen170",
+        "commands": 6381,
+        "messages": 1928,
+        "choices": 13,
+        "endings": 1,
+        "movies": [
+          "��AIR_OP_A",
+          "��AIR_OP_B"
+        ]
+      },
+      {
+        "scene": "seen190",
+        "commands": 4955,
+        "messages": 1404,
+        "choices": 10,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen200",
+        "commands": 4858,
+        "messages": 1526,
+        "choices": 13,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen203",
+        "commands": 6916,
+        "messages": 1749,
+        "choices": 8,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen210",
+        "commands": 4687,
+        "messages": 1457,
+        "choices": 6,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen220",
+        "commands": 6165,
+        "messages": 2134,
+        "choices": 13,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen230",
+        "commands": 7126,
+        "messages": 2381,
+        "choices": 18,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen233",
+        "commands": 5540,
+        "messages": 1553,
+        "choices": 4,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen240",
+        "commands": 8720,
+        "messages": 2838,
+        "choices": 7,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen241",
+        "commands": 8794,
+        "messages": 2884,
+        "choices": 2,
+        "endings": 3,
+        "movies": []
+      },
+      {
+        "scene": "seen260",
+        "commands": 6793,
+        "messages": 2154,
+        "choices": 4,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen285",
+        "commands": 8869,
+        "messages": 2739,
+        "choices": 9,
+        "endings": 2,
+        "movies": []
+      },
+      {
+        "scene": "seen287",
+        "commands": 8351,
+        "messages": 2401,
+        "choices": 3,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen400",
+        "commands": 5657,
+        "messages": 1801,
+        "choices": 0,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen420",
+        "commands": 8531,
+        "messages": 2369,
+        "choices": 0,
+        "endings": 2,
+        "movies": []
+      },
+      {
+        "scene": "seen444",
+        "commands": 507,
+        "messages": 155,
+        "choices": 0,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen501",
+        "commands": 9244,
+        "messages": 3375,
+        "choices": 7,
+        "endings": 3,
+        "movies": []
+      },
+      {
+        "scene": "seen601",
+        "commands": 4809,
+        "messages": 1472,
+        "choices": 0,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen607",
+        "commands": 5407,
+        "messages": 2115,
+        "choices": 1,
+        "endings": 2,
+        "movies": []
+      },
+      {
+        "scene": "seen610",
+        "commands": 5927,
+        "messages": 1960,
+        "choices": 0,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen700",
+        "commands": 5332,
+        "messages": 1801,
+        "choices": 0,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen701",
+        "commands": 4943,
+        "messages": 1419,
+        "choices": 0,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen702",
+        "commands": 3993,
+        "messages": 1583,
+        "choices": 0,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen703",
+        "commands": 1954,
+        "messages": 758,
+        "choices": 0,
+        "endings": 1,
+        "movies": []
+      },
+      {
+        "scene": "seen800",
+        "commands": 2374,
+        "messages": 628,
+        "choices": 0,
+        "endings": 1,
+        "movies": []
+      }
+    ],
+    "jumpEdges": [
+      {
+        "from": "seen163",
+        "to": "seen203",
+        "ofs": 316068
+      },
+      {
+        "from": "seen163",
+        "to": "seen203",
+        "ofs": 338054
+      },
+      {
+        "from": "seen170",
+        "to": "seen190",
+        "ofs": 289652
+      },
+      {
+        "from": "seen190",
+        "to": "seen200",
+        "ofs": 213066
+      },
+      {
+        "from": "seen200",
+        "to": "seen210",
+        "ofs": 233954
+      },
+      {
+        "from": "seen203",
+        "to": "seen233",
+        "ofs": 242306
+      },
+      {
+        "from": "seen210",
+        "to": "seen220",
+        "ofs": 147614
+      },
+      {
+        "from": "seen220",
+        "to": "seen230",
+        "ofs": 237212
+      },
+      {
+        "from": "seen230",
+        "to": "seen444",
+        "ofs": 107236
+      },
+      {
+        "from": "seen230",
+        "to": "seen240",
+        "ofs": 188094
+      },
+      {
+        "from": "seen230",
+        "to": "seen240",
+        "ofs": 190874
+      },
+      {
+        "from": "seen230",
+        "to": "seen240",
+        "ofs": 193302
+      },
+      {
+        "from": "seen230",
+        "to": "seen444",
+        "ofs": 282112
+      },
+      {
+        "from": "seen230",
+        "to": "seen241",
+        "ofs": 354990
+      },
+      {
+        "from": "seen233",
+        "to": "seen400",
+        "ofs": 228468
+      },
+      {
+        "from": "seen240",
+        "to": "seen444",
+        "ofs": 376622
+      },
+      {
+        "from": "seen240",
+        "to": "seen260",
+        "ofs": 392094
+      },
+      {
+        "from": "seen260",
+        "to": "seen285",
+        "ofs": 238234
+      },
+      {
+        "from": "seen260",
+        "to": "seen287",
+        "ofs": 309702
+      },
+      {
+        "from": "seen285",
+        "to": "seen501",
+        "ofs": 414412
+      },
+      {
+        "from": "seen287",
+        "to": "seen601",
+        "ofs": 356082
+      },
+      {
+        "from": "seen400",
+        "to": "seen420",
+        "ofs": 269114
+      },
+      {
+        "from": "seen601",
+        "to": "seen607",
+        "ofs": 226050
+      },
+      {
+        "from": "seen607",
+        "to": "seen610",
+        "ofs": 291808
+      },
+      {
+        "from": "seen700",
+        "to": "seen701",
+        "ofs": 295822
+      },
+      {
+        "from": "seen701",
+        "to": "seen702",
+        "ofs": 245624
+      },
+      {
+        "from": "seen702",
+        "to": "seen703",
+        "ofs": 236554
+      }
+    ]
+  },
+  "imageInventory": {
+    "bgcgUsed": 131,
+    "charcgUsed": 501,
+    "eventcgUsed": 162,
+    "othcgUsed": 117,
+    "specialImageIds": {
+      "0xfde9": 606,
+      "0xfde8": 163
+    },
+    "bgcgSuffixStats": {
+      "(day/base)": 806,
+      "n": 124,
+      "y": 137,
+      "_1": 2,
+      "h": 1,
+      "a": 4,
+      "n1": 29,
+      "n2": 40,
+      "c": 4,
+      "n1c": 1,
+      "n1o": 37,
+      "n2c": 3,
+      "n2o": 2,
+      "o": 47,
+      "yo": 6,
+      "n21": 1,
+      "b": 3,
+      "m": 1,
+      "nm": 1,
+      "n3": 4,
+      "ya": 7,
+      "na": 7,
+      "nn": 2,
+      "s": 7,
+      "n_1": 1,
+      "nt": 10,
+      "y_1": 2,
+      "y_2": 1,
+      "f": 1,
+      "fo": 1,
+      "ho": 1,
+      "no": 3,
+      "so": 1,
+      "_2": 1,
+      "_3": 1
+    },
+    "bgcgRefCounts": {
+      "bg001": {
+        "count": 63,
+        "suffix": "(day/base)"
+      },
+      "bg001n": {
+        "count": 2,
+        "suffix": "n"
+      },
+      "bg001y": {
+        "count": 7,
+        "suffix": "y"
+      },
+      "bg002": {
+        "count": 2,
+        "suffix": "(day/base)"
+      },
+      "bg003": {
+        "count": 72,
+        "suffix": "(day/base)"
+      },
+      "bg003_1": {
+        "count": 1,
+        "suffix": "_1"
+      },
+      "bg003h": {
+        "count": 1,
+        "suffix": "h"
+      },
+      "bg003n": {
+        "count": 6,
+        "suffix": "n"
+      },
+      "bg003y": {
+        "count": 17,
+        "suffix": "y"
+      },
+      "bg004": {
+        "count": 24,
+        "suffix": "(day/base)"
+      },
+      "bg004n": {
+        "count": 3,
+        "suffix": "n"
+      },
+      "bg004y": {
+        "count": 5,
+        "suffix": "y"
+      },
+      "bg005": {
+        "count": 48,
+        "suffix": "(day/base)"
+      },
+      "bg005a": {
+        "count": 2,
+        "suffix": "a"
+      },
+      "bg005n": {
+        "count": 15,
+        "suffix": "n"
+      },
+      "bg005y": {
+        "count": 5,
+        "suffix": "y"
+      },
+      "bg006": {
+        "count": 24,
+        "suffix": "(day/base)"
+      },
+      "bg006n1": {
+        "count": 9,
+        "suffix": "n1"
+      },
+      "bg006n2": {
+        "count": 1,
+        "suffix": "n2"
+      },
+      "bg006y": {
+        "count": 10,
+        "suffix": "y"
+      },
+      "bg007c": {
+        "count": 3,
+        "suffix": "c"
+      },
+      "bg007n1c": {
+        "count": 1,
+        "suffix": "n1c"
+      },
+      "bg007n1o": {
+        "count": 37,
+        "suffix": "n1o"
+      },
+      "bg007n2c": {
+        "count": 3,
+        "suffix": "n2c"
+      },
+      "bg007n2o": {
+        "count": 2,
+        "suffix": "n2o"
+      },
+      "bg007o": {
+        "count": 46,
+        "suffix": "o"
+      },
+      "bg007yo": {
+        "count": 6,
+        "suffix": "yo"
+      },
+      "bg008": {
+        "count": 15,
+        "suffix": "(day/base)"
+      },
+      "bg008n": {
+        "count": 1,
+        "suffix": "n"
+      },
+      "bg008y": {
+        "count": 3,
+        "suffix": "y"
+      },
+      "bg009": {
+        "count": 58,
+        "suffix": "(day/base)"
+      },
+      "bg009n1": {
+        "count": 14,
+        "suffix": "n1"
+      },
+      "bg009n2": {
+        "count": 32,
+        "suffix": "n2"
+      },
+      "bg009n21": {
+        "count": 1,
+        "suffix": "n21"
+      },
+      "bg009y": {
+        "count": 13,
+        "suffix": "y"
+      },
+      "bg010": {
+        "count": 54,
+        "suffix": "(day/base)"
+      },
+      "bg010b": {
+        "count": 2,
+        "suffix": "b"
+      },
+      "bg010n": {
+        "count": 7,
+        "suffix": "n"
+      },
+      "bg010y": {
+        "count": 13,
+        "suffix": "y"
+      },
+      "bg011": {
+        "count": 2,
+        "suffix": "(day/base)"
+      },
+      "bg011n1": {
+        "count": 1,
+        "suffix": "n1"
+      },
+      "bg011n2": {
+        "count": 1,
+        "suffix": "n2"
+      },
+      "bg012": {
+        "count": 18,
+        "suffix": "(day/base)"
+      },
+      "bg012a": {
+        "count": 1,
+        "suffix": "a"
+      },
+      "bg012n": {
+        "count": 10,
+        "suffix": "n"
+      },
+      "bg012y": {
+        "count": 7,
+        "suffix": "y"
+      },
+      "bg013": {
+        "count": 13,
+        "suffix": "(day/base)"
+      },
+      "bg013m": {
+        "count": 1,
+        "suffix": "m"
+      },
+      "bg013n": {
+        "count": 4,
+        "suffix": "n"
+      },
+      "bg013nm": {
+        "count": 1,
+        "suffix": "nm"
+      },
+      "bg013y": {
+        "count": 2,
+        "suffix": "y"
+      },
+      "bg014": {
+        "count": 23,
+        "suffix": "(day/base)"
+      },
+      "bg014n": {
+        "count": 8,
+        "suffix": "n"
+      },
+      "bg014y": {
+        "count": 5,
+        "suffix": "y"
+      },
+      "bg015": {
+        "count": 2,
+        "suffix": "(day/base)"
+      },
+      "bg015n": {
+        "count": 2,
+        "suffix": "n"
+      },
+      "bg015y": {
+        "count": 1,
+        "suffix": "y"
+      },
+      "bg016": {
+        "count": 16,
+        "suffix": "(day/base)"
+      },
+      "bg016n1": {
+        "count": 5,
+        "suffix": "n1"
+      },
+      "bg016n2": {
+        "count": 6,
+        "suffix": "n2"
+      },
+      "bg016n3": {
+        "count": 4,
+        "suffix": "n3"
+      },
+      "bg016y": {
+        "count": 7,
+        "suffix": "y"
+      },
+      "bg017": {
+        "count": 12,
+        "suffix": "(day/base)"
+      },
+      "bg017n": {
+        "count": 3,
+        "suffix": "n"
+      },
+      "bg017y": {
+        "count": 4,
+        "suffix": "y"
+      },
+      "bg018": {
+        "count": 83,
+        "suffix": "(day/base)"
+      },
+      "bg018n": {
+        "count": 23,
+        "suffix": "n"
+      },
+      "bg018y": {
+        "count": 16,
+        "suffix": "y"
+      },
+      "bg019": {
+        "count": 4,
+        "suffix": "(day/base)"
+      },
+      "bg019n": {
+        "count": 6,
+        "suffix": "n"
+      },
+      "bg019y": {
+        "count": 9,
+        "suffix": "y"
+      },
+      "bg019ya": {
+        "count": 7,
+        "suffix": "ya"
+      },
+      "bg020": {
+        "count": 3,
+        "suffix": "(day/base)"
+      },
+      "bg020y": {
+        "count": 2,
+        "suffix": "y"
+      },
+      "bg021": {
+        "count": 11,
+        "suffix": "(day/base)"
+      },
+      "bg021n": {
+        "count": 4,
+        "suffix": "n"
+      },
+      "bg021na": {
+        "count": 2,
+        "suffix": "na"
+      },
+      "bg021nn": {
+        "count": 1,
+        "suffix": "nn"
+      },
+      "bg021s": {
+        "count": 3,
+        "suffix": "s"
+      },
+      "bg021y": {
+        "count": 3,
+        "suffix": "y"
+      },
+      "bg022": {
+        "count": 4,
+        "suffix": "(day/base)"
+      },
+      "bg022n": {
+        "count": 7,
+        "suffix": "n"
+      },
+      "bg022n_1": {
+        "count": 1,
+        "suffix": "n_1"
+      },
+      "bg022na": {
+        "count": 1,
+        "suffix": "na"
+      },
+      "bg022nt": {
+        "count": 10,
+        "suffix": "nt"
+      },
+      "bg023": {
+        "count": 10,
+        "suffix": "(day/base)"
+      },
+      "bg023_1": {
+        "count": 1,
+        "suffix": "_1"
+      },
+      "bg023n": {
+        "count": 3,
+        "suffix": "n"
+      },
+      "bg023na": {
+        "count": 3,
+        "suffix": "na"
+      },
+      "bg023y": {
+        "count": 7,
+        "suffix": "y"
+      },
+      "bg023y_1": {
+        "count": 2,
+        "suffix": "y_1"
+      },
+      "bg023y_2": {
+        "count": 1,
+        "suffix": "y_2"
+      },
+      "bg024": {
+        "count": 11,
+        "suffix": "(day/base)"
+      },
+      "bg024n": {
+        "count": 2,
+        "suffix": "n"
+      },
+      "bg024na": {
+        "count": 1,
+        "suffix": "na"
+      },
+      "bg024nn": {
+        "count": 1,
+        "suffix": "nn"
+      },
+      "bg024s": {
+        "count": 2,
+        "suffix": "s"
+      },
+      "bg025": {
+        "count": 2,
+        "suffix": "(day/base)"
+      },
+      "bg025f": {
+        "count": 1,
+        "suffix": "f"
+      },
+      "bg025fo": {
+        "count": 1,
+        "suffix": "fo"
+      },
+      "bg025ho": {
+        "count": 1,
+        "suffix": "ho"
+      },
+      "bg025no": {
+        "count": 3,
+        "suffix": "no"
+      },
+      "bg025o": {
+        "count": 1,
+        "suffix": "o"
+      },
+      "bg025s": {
+        "count": 2,
+        "suffix": "s"
+      },
+      "bg025so": {
+        "count": 1,
+        "suffix": "so"
+      },
+      "bg026": {
+        "count": 5,
+        "suffix": "(day/base)"
+      },
+      "bg026n": {
+        "count": 2,
+        "suffix": "n"
+      },
+      "bg027": {
+        "count": 10,
+        "suffix": "(day/base)"
+      },
+      "bg027n": {
+        "count": 10,
+        "suffix": "n"
+      },
+      "bg027y": {
+        "count": 1,
+        "suffix": "y"
+      },
+      "bg028": {
+        "count": 2,
+        "suffix": "(day/base)"
+      },
+      "bg028n": {
+        "count": 1,
+        "suffix": "n"
+      },
+      "bg030": {
+        "count": 1,
+        "suffix": "(day/base)"
+      },
+      "bg030n": {
+        "count": 5,
+        "suffix": "n"
+      },
+      "bg031": {
+        "count": 1,
+        "suffix": "(day/base)"
+      },
+      "bg032": {
+        "count": 5,
+        "suffix": "(day/base)"
+      },
+      "bg033": {
+        "count": 1,
+        "suffix": "(day/base)"
+      },
+      "bg050": {
+        "count": 81,
+        "suffix": "(day/base)"
+      },
+      "bg051": {
+        "count": 44,
+        "suffix": "(day/base)"
+      },
+      "bg052": {
+        "count": 7,
+        "suffix": "(day/base)"
+      },
+      "bg054": {
+        "count": 2,
+        "suffix": "(day/base)"
+      },
+      "bg055": {
+        "count": 5,
+        "suffix": "(day/base)"
+      },
+      "bg056": {
+        "count": 26,
+        "suffix": "(day/base)"
+      },
+      "bg057": {
+        "count": 3,
+        "suffix": "(day/base)"
+      },
+      "bg061": {
+        "count": 31,
+        "suffix": "(day/base)"
+      },
+      "bg062": {
+        "count": 8,
+        "suffix": "(day/base)"
+      },
+      "bg093_2": {
+        "count": 1,
+        "suffix": "_2"
+      },
+      "bg093_3": {
+        "count": 1,
+        "suffix": "_3"
+      },
+      "bg098a": {
+        "count": 1,
+        "suffix": "a"
+      },
+      "bg098b": {
+        "count": 1,
+        "suffix": "b"
+      },
+      "bg098c": {
+        "count": 1,
+        "suffix": "c"
+      }
+    },
+    "cggalleryResolvedCount": 303,
+    "cggalleryPaks": {
+      "BGCG": 176,
+      "EVENTCG": 124,
+      "CHARCG": 1,
+      "OTHCG": 1,
+      "SYSCG": 1
+    }
+  },
+  "excludedArchives": [
+    "MANUAL.PAK",
+    "MANUAL_DECK.PAK",
+    "SE.PAK",
+    "SYSSE.PAK",
+    "VOICE.PAK",
+    "VOICE1.PAK",
+    "SYSVOICE.PAK"
+  ]
+}

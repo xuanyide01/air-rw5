@@ -1,0 +1,13 @@
+{
+  "sourceArchive": "files/movie/AIR_OP_A_ZC.webm",
+  "method": "deduplicated-keyframes-cue-sync",
+  "fps": 6,
+  "width": 432,
+  "height": 243,
+  "durationMs": 188560,
+  "sampledFrames": 1131,
+  "keyframeCount": 760,
+  "skippedStaticFrames": 371,
+  "totalBytes": 7296715,
+  "jpegQuality": 62
+}

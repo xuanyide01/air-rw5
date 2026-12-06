@@ -1,0 +1,45 @@
+{
+  "sceneBox": [
+    432,
+    286
+  ],
+  "jpegQuality": 58,
+  "spritePaletteColors": 256,
+  "specialBackdropsBytes": 1862,
+  "categories": {
+    "BGCG": {
+      "count": 131,
+      "bytes": 2287939,
+      "maxSize": [
+        432,
+        286
+      ]
+    },
+    "EVENTCG": {
+      "count": 164,
+      "bytes": 2694367,
+      "maxSize": [
+        432,
+        286
+      ]
+    },
+    "OTHCG": {
+      "count": 117,
+      "bytes": 548433,
+      "maxSize": [
+        432,
+        243
+      ]
+    },
+    "CHARCG": {
+      "count": 501,
+      "bytes": 6867921,
+      "maxSize": [
+        193,
+        243
+      ]
+    }
+  },
+  "totalImages": 915,
+  "totalBytes": 12400522
+}

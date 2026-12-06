@@ -1,0 +1,317 @@
+{
+  "files": {
+    "title1a.jpg": {
+      "source": "SYSCG.PAK:title1a (1.67x center crop 4:4:4 q92)",
+      "size": [
+        432,
+        243
+      ],
+      "bytes": 45977
+    },
+    "title2a.jpg": {
+      "source": "SYSCG.PAK:title2a (1.67x center crop 4:4:4 q92)",
+      "size": [
+        432,
+        243
+      ],
+      "bytes": 50385
+    },
+    "title3a.jpg": {
+      "source": "SYSCG.PAK:title3a (1.67x center crop 4:4:4 q92)",
+      "size": [
+        432,
+        243
+      ],
+      "bytes": 45486
+    },
+    "title4a.jpg": {
+      "source": "SYSCG.PAK:title4a (1.67x center crop 4:4:4 q92)",
+      "size": [
+        432,
+        243
+      ],
+      "bytes": 49453
+    },
+    "logo.png": {
+      "source": "BGCG.PAK:bg052 + AIR_OP_A_ZC standalone AIR logo",
+      "size": [
+        192,
+        192
+      ],
+      "bytes": 33537
+    },
+    "title-lower-bg.jpg": {
+      "source": "SYSCG.PAK:title1a bottom marble paper",
+      "size": [
+        432,
+        271
+      ],
+      "bytes": 5487
+    },
+    "panel-bg.jpg": {
+      "source": "SYSCG.PAK:scenario_bg soft sky wash",
+      "size": [
+        432,
+        514
+      ],
+      "bytes": 2285
+    },
+    "dialogue-bg.png": {
+      "source": "PARTS.PAK:MWIN1280_1 + AIR sky-blue header",
+      "size": [
+        432,
+        271
+      ],
+      "bytes": 2999
+    },
+    "choice-bar.png": {
+      "source": "PARTS.PAK:SELWIN",
+      "size": [
+        360,
+        56
+      ],
+      "bytes": 3824
+    },
+    "title-arrow.png": {
+      "source": "SYSCG.PAK:title_arrow",
+      "size": [
+        26,
+        28
+      ],
+      "bytes": 968
+    },
+    "btn/newgame_disabled.png": {
+      "source": "SYSCG.PAK:title_menu[newgame,disabled]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 7067
+    },
+    "btn/newgame_active.png": {
+      "source": "SYSCG.PAK:title_menu[newgame,active]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 6929
+    },
+    "btn/newgame_normal.png": {
+      "source": "SYSCG.PAK:title_menu[newgame,normal]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 7168
+    },
+    "btn/selectstory_disabled.png": {
+      "source": "SYSCG.PAK:title_menu[selectstory,disabled]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 8275
+    },
+    "btn/selectstory_active.png": {
+      "source": "SYSCG.PAK:title_menu[selectstory,active]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 8755
+    },
+    "btn/selectstory_normal.png": {
+      "source": "SYSCG.PAK:title_menu[selectstory,normal]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 8408
+    },
+    "btn/startair_disabled.png": {
+      "source": "SYSCG.PAK:title_menu[startair,disabled]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 6722
+    },
+    "btn/startair_active.png": {
+      "source": "SYSCG.PAK:title_menu[startair,active]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 7161
+    },
+    "btn/startair_normal.png": {
+      "source": "SYSCG.PAK:title_menu[startair,normal]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 6866
+    },
+    "btn/load_disabled.png": {
+      "source": "SYSCG.PAK:title_menu[load,disabled]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 3585
+    },
+    "btn/load_active.png": {
+      "source": "SYSCG.PAK:title_menu[load,active]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 3651
+    },
+    "btn/load_normal.png": {
+      "source": "SYSCG.PAK:title_menu[load,normal]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 3653
+    },
+    "btn/options_disabled.png": {
+      "source": "SYSCG.PAK:title_menu[options,disabled]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 5859
+    },
+    "btn/options_active.png": {
+      "source": "SYSCG.PAK:title_menu[options,active]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 5989
+    },
+    "btn/options_normal.png": {
+      "source": "SYSCG.PAK:title_menu[options,normal]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 5929
+    },
+    "btn/gallery_disabled.png": {
+      "source": "SYSCG.PAK:title_menu[gallery,disabled]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 5077
+    },
+    "btn/gallery_active.png": {
+      "source": "SYSCG.PAK:title_menu[gallery,active]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 5372
+    },
+    "btn/gallery_normal.png": {
+      "source": "SYSCG.PAK:title_menu[gallery,normal]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 5201
+    },
+    "btn/music_disabled.png": {
+      "source": "SYSCG.PAK:title_menu[music,disabled]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 4417
+    },
+    "btn/music_active.png": {
+      "source": "SYSCG.PAK:title_menu[music,active]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 4550
+    },
+    "btn/music_normal.png": {
+      "source": "SYSCG.PAK:title_menu[music,normal]",
+      "size": [
+        220,
+        28
+      ],
+      "bytes": 4490
+    },
+    "btn/story_dream_disabled.png": {
+      "source": "SYSCG.PAK:scenario_menu_zc[dream,disabled]",
+      "size": [
+        220,
+        32
+      ],
+      "bytes": 6273
+    },
+    "btn/story_dream_active.png": {
+      "source": "SYSCG.PAK:scenario_menu_zc[dream,active]",
+      "size": [
+        220,
+        32
+      ],
+      "bytes": 6915
+    },
+    "btn/story_summer_disabled.png": {
+      "source": "SYSCG.PAK:scenario_menu_zc[summer,disabled]",
+      "size": [
+        220,
+        32
+      ],
+      "bytes": 7752
+    },
+    "btn/story_summer_active.png": {
+      "source": "SYSCG.PAK:scenario_menu_zc[summer,active]",
+      "size": [
+        220,
+        32
+      ],
+      "bytes": 8183
+    },
+    "btn/story_air_disabled.png": {
+      "source": "SYSCG.PAK:scenario_menu_zc[air,disabled]",
+      "size": [
+        220,
+        32
+      ],
+      "bytes": 3062
+    },
+    "btn/story_air_active.png": {
+      "source": "SYSCG.PAK:scenario_menu_zc[air,active]",
+      "size": [
+        220,
+        32
+      ],
+      "bytes": 3459
+    },
+    "btn/story_hatsukoi_disabled.png": {
+      "source": "SYSCG.PAK:scenario_menu_zc[hatsukoi,disabled]",
+      "size": [
+        220,
+        32
+      ],
+      "bytes": 6500
+    },
+    "btn/story_hatsukoi_active.png": {
+      "source": "SYSCG.PAK:scenario_menu_zc[hatsukoi,active]",
+      "size": [
+        220,
+        32
+      ],
+      "bytes": 6621
+    }
+  },
+  "totalBytes": 414290
+}

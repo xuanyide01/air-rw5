@@ -1,0 +1,10 @@
+<script>
+export default {
+  onCreate() {
+    console.info('AIR RW5 application created');
+  },
+  onDestroy() {
+    console.info('AIR RW5 application destroyed');
+  },
+};
+</script>

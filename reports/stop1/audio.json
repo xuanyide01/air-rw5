@@ -1,0 +1,25 @@
+{
+  "tracks": [
+    {
+      "id": "title-bgm",
+      "title": "夏影 -summer lights-",
+      "archiveSource": "files/music/MUSIC.PAK: trk07 (id=100006)",
+      "path": "/common/title-bgm.opus",
+      "bitrate": "48k",
+      "durationMs": 175010,
+      "sourceBytes": 6796908,
+      "bytes": 1220727
+    },
+    {
+      "id": "opening-bgm",
+      "title": "鸟之诗 (AIR OP ZC)",
+      "archiveSource": "files/movie/AIR_OP_A_ZC.webm",
+      "path": "/common/opening-bgm.opus",
+      "bitrate": "40k",
+      "durationMs": 188580,
+      "sourceBytes": 85844717,
+      "bytes": 921836
+    }
+  ],
+  "totalBytes": 2142563
+}

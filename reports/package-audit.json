@@ -1,0 +1,43 @@
+{
+  "file": "com.antigravity.air.rw5.debug.0.2.0.rpk",
+  "version": "0.2.0",
+  "bytes": 24153441,
+  "expandedBytes": 28468413,
+  "entries": 2605,
+  "sha256": "b9390137542fecce634fb2480314124692a83e50bea027da9f2863fa5e81a503",
+  "certificateSha256": "4e8e1ee24968b0dad6d0956a7e14d848b38b22a203f39c389a45d8737bdc4585",
+  "zipCRCValid": true,
+  "outerSignatureValid": true,
+  "innerSignatureValid": true,
+  "allFileDigestsValid": true,
+  "signedFiles": 2531,
+  "commonFilesMatchSource": true,
+  "decodedImages": 1714,
+  "fontCoverageStrings": 154358,
+  "fontMissingGlyphs": 0,
+  "circularIcon": true,
+  "opusHeadersValid": true,
+  "galleryTabs": [
+    [
+      "misuzu",
+      31
+    ],
+    [
+      "kano",
+      16
+    ],
+    [
+      "minagi",
+      20
+    ],
+    [
+      "air",
+      41
+    ],
+    [
+      "bg",
+      43
+    ]
+  ],
+  "physicalDeviceTested": false
+}

@@ -1,0 +1,28 @@
+{
+  "deviceRamBytes": 134217728,
+  "maxDecodedImage": {
+    "path": "common\\ui\\panel-bg.jpg",
+    "w": 432,
+    "h": 514,
+    "rgbaBytes": 888192
+  },
+  "maxDecodedSceneOrBg": {
+    "path": "common\\images\\bg\\02\\21.jpg",
+    "w": 381,
+    "h": 286,
+    "rgbaBytes": 435864
+  },
+  "maxDecodedSprite": {
+    "path": "common\\images\\sp\\00\\02.png",
+    "w": 193,
+    "h": 219,
+    "rgbaBytes": 169068
+  },
+  "worstCaseActiveTexturesRGBA": 1242288,
+  "maxStoryChunkBytes": 28672,
+  "chunkCapBytes": 28672,
+  "graphJsBytes": 281422,
+  "openingJsBytes": 11714,
+  "fontBytes": 916432,
+  "estimatedPeakWorkingSetMB": 10.09
+}

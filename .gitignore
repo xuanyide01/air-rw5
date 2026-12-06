@@ -1,0 +1,15 @@
+.qa/
+build/
+converted/
+dist/
+handoff-to-user/
+node_modules/
+probe/*
+!probe/charcg_boxes_v2.json
+tools/__pycache__/
+*.pyc
+*.exe
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

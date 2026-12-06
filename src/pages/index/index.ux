@@ -1,0 +1,2263 @@
+<template>
+  <div class="page" onswipe="swipe">
+    <!-- 4-Stage AIR Title Screen (top title1a..4a without watermark, bottom uniform blue borderless vertical menu) -->
+    <div if="{{mode === 'title'}}" class="title-art">
+      <image class="title-background" src="{{titleBackgroundSrc}}"></image>
+    </div>
+    <image if="{{mode === 'title'}}" class="title-lower-bg" src="/common/ui/title-lower-bg.jpg"></image>
+    <div if="{{mode === 'title'}}" class="title-panel">
+      <div class="title-btn" onclick="openScenarioSelect">
+        <image class="title-btn-img" src="{{titleStartBtnSrc}}"></image>
+      </div>
+      <div class="title-btn" onclick="continueGame">
+        <image class="title-btn-img" src="/common/ui/btn/load_active.png"></image>
+      </div>
+      <div class="title-btn" onclick="openGalleryMenu">
+        <image class="title-btn-img" src="/common/ui/btn/gallery_active.png"></image>
+      </div>
+      <div class="title-btn" onclick="openConfig">
+        <image class="title-btn-img" src="/common/ui/btn/options_active.png"></image>
+      </div>
+    </div>
+
+    <!-- Original AIR Scenario Selection Screen (Dream / Summer / Air / 初空之章) -->
+    <div if="{{mode === 'scenario'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">篇章选择</text>
+        <div class="panel-divider"></div>
+        <div class="scenario-list">
+          <div for="{{scenarioRows}}" tid="id" class="scenario-btn" onclick="pickScenario($idx)">
+            <image class="scenario-btn-img" src="{{$item.icon}}"></image>
+          </div>
+        </div>
+        <text class="menu-action muted" onclick="toTitle">返回标题</text>
+      </div>
+    </div>
+
+    <!-- Visual Novel Stage (16:9 432x243 proportional stage, overflow clipped cleanly) -->
+    <div if="{{mode === 'play'}}" class="art" onclick="advance">
+      <image class="background" src="{{backgroundSrc}}" onerror="backgroundError" oncomplete="backgroundLoaded"></image>
+      <div for="{{portraits}}" tid="id" class="portrait-group">
+        <image class="body" src="{{$item.src}}" style="width:{{$item.width}}px;height:{{$item.height}}px;left:{{$item.left}}px;top:{{$item.top}}px;opacity:{{$item.opacity}};"></image>
+      </div>
+    </div>
+
+    <!-- AIR Sky-Blue & White Dialogue Box (left 32 / bottom 24 safe zone) -->
+    <div if="{{mode === 'play'}}" class="dialogue-panel">
+      <image class="dialogue-bg-img" src="/common/ui/dialogue-bg.png"></image>
+      <div class="dialogue-content">
+        <div class="speaker-row">
+          <text class="speaker">{{speaker}}</text>
+          <text class="chapter">{{chapterLabel}}</text>
+        </div>
+        <div class="dialogue-body">
+          <scroll id="dialogue-scroll" class="dialogue-scroll" scroll-y="true" ontouchstart="dialogueTouchStart" ontouchmove="dialogueTouchMove" ontouchend="dialogueTouchEnd" onscroll="dialogueScrolled" onclick="dialogueTap">
+            <div class="dialogue-lines" style="height:{{dialogueHeight}}px;">
+              <div for="{{dialogueLines}}" tid="id" class="dialogue-row" style="height:{{lineHeight}}px;">
+                <text class="dialogue-line" style="height:{{lineHeight - 1}}px;line-height:{{lineHeight - 1}}px;font-size:{{fontSize}}px;">{{$item.text}}</text>
+                <div class="dialogue-rule"></div>
+              </div>
+            </div>
+          </scroll>
+          <text if="{{autoEnabled}}" class="auto-badge" onclick="toggleAutoPlay">AUTO</text>
+          <div class="toolbar">
+            <text class="tool" onclick="goBack">上一句</text>
+            <text class="tool tool-center" onclick="showMenu">菜单</text>
+            <text class="tool" onclick="advance">下一句</text>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Choices using AIR SELWIN bar -->
+    <div if="{{mode === 'choice'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">选择下一步</text>
+        <div class="panel-divider"></div>
+        <scroll class="choice-list" scroll-y="true">
+          <div for="{{options}}" tid="text" class="choice-bar-wrap" onclick="pick($idx)">
+            <image class="choice-bar-bg" src="/common/ui/choice-bar.png"></image>
+            <text class="choice-bar-text">{{$item.text}}</text>
+          </div>
+        </scroll>
+        <text class="small-action" onclick="showMenu">打开菜单</text>
+      </div>
+    </div>
+
+    <!-- In-game Reading Menu (screenState=GAME: silent, no title BGM) -->
+    <div if="{{mode === 'menu'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">阅读菜单</text>
+        <div class="panel-divider"></div>
+        <div class="menu-grid">
+          <text class="menu-action reading-action" onclick="saveGame">保存进度</text>
+          <text class="menu-action reading-action" onclick="loadGame">读取进度</text>
+          <text class="menu-action reading-action" style="color: {{hasNextChapter ? '#1c4d8a' : '#8da0b8'}};" onclick="goNextChapter">下一章 ›</text>
+          <text class="menu-action reading-action" onclick="toggleAuto">{{autoLabel}}</text>
+          <text class="menu-action reading-action" onclick="cycleAutoSpeed">{{autoSpeedLabel}}</text>
+          <text class="menu-action reading-action" onclick="toggleSpeed">{{speedLabel}}</text>
+          <text class="menu-action reading-action" onclick="toggleFont">{{fontLabel}}</text>
+          <text class="menu-action reading-action primary-bg" onclick="resume">返回游戏</text>
+          <text class="menu-action reading-action muted" onclick="toTitle">返回标题</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- 30 Save/Load slots -->
+    <div if="{{mode === 'slots'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">{{slotTitle}}</text>
+        <div class="panel-divider"></div>
+        <text class="panel-subtitle">{{slotPageLabel}}</text>
+        <div class="slot-list">
+          <div for="{{slotRows}}" tid="number" class="slot-card" style="background-color: {{$item.occupied ? '#eef6ff' : '#f7faff'}};border-color: {{$item.occupied ? '#3a86d6' : '#c7d8ec'}};" onclick="selectSlot($item.index)">
+            <text class="slot-title">{{$item.title}}</text>
+            <text class="slot-meta">{{$item.meta}}</text>
+            <text class="slot-preview">{{$item.preview}}</text>
+          </div>
+        </div>
+        <div class="pager">
+          <text class="pager-action" onclick="previousSlotPage">‹ 上一页</text>
+          <text class="pager-action" onclick="closeSlots">返回</text>
+          <text class="pager-action" onclick="nextSlotPage">下一页 ›</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slot overwrite confirm -->
+    <div if="{{mode === 'overwrite'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">{{overwriteTitle}}</text>
+        <div class="panel-divider"></div>
+        <text class="confirm-text">{{overwriteDetail}}</text>
+        <text class="menu-action primary-bg" onclick="confirmOverwrite">确认覆盖</text>
+        <text class="menu-action muted" onclick="cancelOverwrite">取消</text>
+      </div>
+    </div>
+
+    <!-- CG Gallery (5 tabs: 观铃 / 佳乃 / 美凪 / Summer·Air / 背景) -->
+    <div if="{{mode === 'gallery'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <div class="gallery-head">
+          <text class="gallery-title">CG 鉴赏</text>
+          <text class="cg-mode-pill" onclick="toggleGalleryUnlockMode">{{galleryModeLabel}}</text>
+        </div>
+        <div class="gallery-divider"></div>
+        <div class="tab-row">
+          <text class="tab-chip" style="background-color: {{galleryTab === 'misuzu' ? '#3a86d6' : '#edf4fc'}};color: {{galleryTab === 'misuzu' ? '#ffffff' : '#3d5878'}};" onclick="selectGalleryTab('misuzu')">观铃</text>
+          <text class="tab-chip" style="background-color: {{galleryTab === 'kano' ? '#3a86d6' : '#edf4fc'}};color: {{galleryTab === 'kano' ? '#ffffff' : '#3d5878'}};" onclick="selectGalleryTab('kano')">佳乃</text>
+          <text class="tab-chip" style="background-color: {{galleryTab === 'minagi' ? '#3a86d6' : '#edf4fc'}};color: {{galleryTab === 'minagi' ? '#ffffff' : '#3d5878'}};" onclick="selectGalleryTab('minagi')">美凪</text>
+          <text class="tab-chip" style="background-color: {{galleryTab === 'air' ? '#3a86d6' : '#edf4fc'}};color: {{galleryTab === 'air' ? '#ffffff' : '#3d5878'}};" onclick="selectGalleryTab('air')">Summer·Air</text>
+          <text class="tab-chip" style="background-color: {{galleryTab === 'bg' ? '#3a86d6' : '#edf4fc'}};color: {{galleryTab === 'bg' ? '#ffffff' : '#3d5878'}};" onclick="selectGalleryTab('bg')">背景</text>
+        </div>
+        <text class="panel-subtitle">{{galleryPageLabel}}</text>
+        <div class="gallery-row">
+          <div for="{{galleryTop}}" tid="key" class="gallery-card" style="opacity: {{$item.unlocked ? 1 : 0.48}};" onclick="viewCg($item.index)">
+            <image class="gallery-thumb" src="{{$item.src}}"></image>
+            <text class="gallery-caption">{{$item.label}}</text>
+          </div>
+        </div>
+        <div class="gallery-row">
+          <div for="{{galleryBottom}}" tid="key" class="gallery-card" style="opacity: {{$item.unlocked ? 1 : 0.48}};" onclick="viewCg($item.index)">
+            <image class="gallery-thumb" src="{{$item.src}}"></image>
+            <text class="gallery-caption">{{$item.label}}</text>
+          </div>
+        </div>
+        <div class="pager">
+          <text class="pager-action" onclick="previousGalleryPage">‹ 上一页</text>
+          <text class="pager-action" onclick="openGalleryMenu">返回</text>
+          <text class="pager-action" onclick="nextGalleryPage">下一页 ›</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY Secondary Hub (CG鉴赏 / OP动画 / 章节选择) -->
+    <div if="{{mode === 'galleryMenu'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">GALLERY</text>
+        <div class="panel-divider"></div>
+        <text class="menu-action" onclick="openGallery">CG 鉴赏</text>
+        <text class="menu-action" onclick="playExtraOpening">OP 动画</text>
+        <text class="menu-action" onclick="openDirectory">章节选择</text>
+        <text class="menu-action muted" onclick="toTitle">返回标题</text>
+      </div>
+    </div>
+
+    <!-- CG full viewer -->
+    <div if="{{mode === 'cg'}}" class="cg-panel">
+      <image class="cg-image" src="{{cgSrc}}" onclick="cycleCg"></image>
+      <text class="cg-caption">{{cgLabel}}</text>
+      <div class="cg-controls">
+        <text class="pager-action" onclick="previousCg">‹ 上一组</text>
+        <text class="pager-action" onclick="backToGallery">返回列表</text>
+        <text class="pager-action" onclick="nextCg">下一组 ›</text>
+      </div>
+    </div>
+
+    <!-- System config -->
+    <div if="{{mode === 'config'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">系统设置</text>
+        <div class="panel-divider"></div>
+        <text class="menu-action" onclick="toggleSound">{{soundLabel}}</text>
+        <text class="menu-action" onclick="toggleFont">{{fontLabel}}</text>
+        <text class="menu-action" onclick="toggleSpeed">{{speedLabel}}</text>
+        <text class="menu-action" onclick="toggleAuto">{{autoLabel}}</text>
+        <text class="menu-action" onclick="cycleAutoSpeed">{{autoSpeedLabel}}</text>
+        <text class="menu-action muted" onclick="closeConfig">返回</text>
+      </div>
+    </div>
+
+    <!-- Route / Chapter Directory (original scenario_menu_zc route icons + chapter list) -->
+    <div if="{{mode === 'directory'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">{{directoryTitle}}</text>
+        <div class="panel-divider"></div>
+        <text class="panel-subtitle">{{directoryPageLabel}}</text>
+        <div class="directory-list">
+          <div for="{{directoryRows}}" tid="id" class="directory-card" style="border-color:{{$item.unlocked ? '#3a86d6' : '#c0d2e6'}};" onclick="pickDirectory($idx)">
+            <image if="{{$item.icon}}" class="directory-icon" src="{{$item.icon}}"></image>
+            <text if="{{!$item.icon}}" class="directory-text" style="color:{{$item.unlocked ? '#1e4e8c' : '#6c829e'}};">{{$item.title}}</text>
+          </div>
+        </div>
+        <div class="pager">
+          <text class="pager-action" onclick="previousDirectoryPage">‹ 上一页</text>
+          <text class="pager-action" onclick="backDirectory">返回</text>
+          <text class="pager-action" onclick="nextDirectoryPage">下一页 ›</text>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ending & Error panels -->
+    <div if="{{mode === 'end'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">{{endingLabel}}</text>
+        <div class="panel-divider"></div>
+        <text class="confirm-text">可返回标题体验其他篇章或查看 CG 鉴赏</text>
+        <text class="menu-action primary-bg" onclick="toTitle">返回标题</text>
+      </div>
+    </div>
+    <div if="{{mode === 'error'}}" class="full-panel">
+      <image class="panel-bg-img" src="/common/ui/panel-bg.jpg"></image>
+      <div class="panel-inner">
+        <text class="panel-title">暂时无法继续</text>
+        <div class="panel-divider"></div>
+        <text class="confirm-text">{{errorText}}</text>
+        <text class="menu-action primary-bg" onclick="toTitle">返回标题</text>
+      </div>
+    </div>
+
+    <!-- OP Movie Player (432x243 deduplicated cue-synced frames + opening-bgm.opus) -->
+    <div if="{{mode === 'op'}}" class="opening-screen" onclick="finishOpening">
+      <div class="opening-viewport">
+        <image class="opening-sheet" src="{{openingSrc}}" style="left:{{openingLeft}}px;top:{{openingTop}}px;"></image>
+      </div>
+      <text class="opening-hint">点击跳过 OP</text>
+    </div>
+
+    <text if="{{loading}}" class="loading">加载中…</text>
+  </div>
+</template>
+
+<script>
+import file from '@system.file';
+import storage from '@system.storage';
+import prompt from '@system.prompt';
+import audio from '@system.audio';
+import { makeTitleMusic, resolveScreenState } from '../../common/title-music.js';
+import { makeOpeningClock } from '../../common/opening.js';
+import { graph } from '../../common/graph.js';
+import { create, checkpoint, restore, locate, advance, choose, skipChapter, previous } from '../../common/engine.js';
+import { createSpriteMachine } from '../../common/sprite-machine.js';
+import { decodeChunk } from '../../common/chunk-codec.js';
+import { autoSpeeds, autoWait } from '../../common/auto-reader.js';
+
+const PREFIX = 'air_rw5_';
+const FONT_SIZES = [24, 26, 28];
+const TEXT_SPEEDS = [0, 18, 35, 60];
+const TEXT_SPEED_NAMES = { 0: '即时显示', 18: '快速逐字', 35: '标准逐字', 60: '慢速逐字' };
+const CLEAR_KEYS = ['dreamClear', 'summerClear', 'airClear', 'misuzuClear', 'kanoClear', 'minagiClear', 'soraClear'];
+const ROUTE_ICONS = {
+  Dream: 'dream',
+  Summer: 'summer',
+  Air: 'air',
+  初空之章: 'hatsukoi',
+};
+
+function displayPreview(value, limit) {
+  return String(value || '').replace(/\\n/g, ' ').replace(/[\r\n]+/g, ' ').slice(0, limit);
+}
+
+function resolveTitleBackground(progress) {
+  const p = progress || {};
+  if (p.airClear) return '/common/ui/title4a.jpg';
+  if (p.summerClear) return '/common/ui/title3a.jpg';
+  if (p.dreamClear) return '/common/ui/title2a.jpg';
+  return '/common/ui/title1a.jpg';
+}
+
+function resolveTitleStartBtn(progress) {
+  const p = progress || {};
+  if (p.airClear) return '/common/ui/btn/selectstory_active.png';
+  if (p.summerClear) return '/common/ui/btn/startair_active.png';
+  if (p.dreamClear) return '/common/ui/btn/selectstory_active.png';
+  return '/common/ui/btn/newgame_active.png';
+}
+
+function formatDateLabel(raw) {
+  const m = String(raw || '').match(/\d+月\d+日(?:（[^）]+）)?/);
+  return m ? m[0] : '';
+}
+
+export default {
+  private: {
+    soundEnabled: true,
+    soundLabel: '标题音乐：开启',
+    titleBackgroundSrc: '/common/ui/title1a.jpg',
+    titleStartBtnSrc: '/common/ui/btn/newgame_active.png',
+    scenarioRows: [],
+    hasAnySave: false,
+    portraits: [],
+    dialogueLines: [],
+    directoryRows: [],
+    directoryTitle: '篇章目录',
+    directoryPageLabel: '',
+    openingSrc: '',
+    openingLeft: 0,
+    openingTop: 0,
+    mode: 'title',
+    backgroundSrc: '/common/ui/title1a.jpg',
+    speaker: '',
+    displayText: '',
+    lineHeight: 38,
+    dialogueHeight: 152,
+    chapterLabel: '',
+    options: [],
+    loading: true,
+    errorText: '',
+    hasNextChapter: true,
+    fontSize: 24,
+    textSpeed: 35,
+    autoEnabled: false,
+    autoSpeed: 1,
+    autoLabel: '自动播放：关闭',
+    autoSpeedLabel: '自动速度：标准',
+    speedLabel: '显示方式：标准逐字',
+    fontLabel: '字号：24 (标准)',
+    slotTitle: '',
+    slotPage: 0,
+    slotPageLabel: '',
+    slotRows: [],
+    storageBusy: false,
+    overwriteTitle: '',
+    overwriteDetail: '',
+    endingLabel: '阅读完毕',
+    galleryTab: 'misuzu',
+    galleryTabs: [],
+    galleryPage: 0,
+    galleryPageLabel: '',
+    galleryModeLabel: '仅已解锁',
+    galleryTop: [],
+    galleryBottom: [],
+    cgIndex: 0,
+    cgVariant: 0,
+    cgSrc: '',
+    cgLabel: '',
+  },
+
+  onInit() {
+    this._settingsReady = false;
+    this._music = makeTitleMusic(audio);
+    this._sprites = createSpriteMachine();
+    this._openingActive = false;
+    this._directoryRoute = '';
+    this._directoryPage = 0;
+    this._galleryTab = 'misuzu';
+    this._galleryShowAll = false;
+    this._subOrigin = 'title';
+    this._openingReturnMode = 'title';
+    this._opening = makeOpeningClock(
+      setTimeout,
+      clearTimeout,
+      Date.now,
+      (src, left, top) => {
+        if (this.openingSrc !== src) this.openingSrc = src;
+        if (this.openingLeft !== left) this.openingLeft = left;
+        if (this.openingTop !== top) this.openingTop = top;
+      },
+      () => this.finishOpening(),
+    );
+    this.session = create(graph, {});
+    this.sequence = 0;
+    this.slotSequence = 0;
+    this.timer = null;
+    this._autoTimer = null;
+    this._autoGeneration = 0;
+    this._alive = true;
+    this._touchReading = false;
+    this._dialogueDragged = false;
+    this._dialogueTouch = null;
+    this.fullText = '';
+    this.cachedFile = '';
+    this.frames = [];
+    this._lastSprites = null;
+    this._didScroll = false;
+    this._progress = {};
+    this._viewedCgs = {};
+    this._progressReady = false;
+    this._progressBusy = false;
+    this._progressDirty = false;
+    this._slotData = [];
+    this._galleryRaw = null;
+    this._gallery = [];
+    this._hidden = false;
+
+    storage.get({
+      key: PREFIX + 'settings_v1',
+      default: '',
+      success: (data) => {
+        try {
+          const s = JSON.parse(data);
+          this.soundEnabled = s.soundEnabled !== false;
+          this.fontSize = FONT_SIZES.indexOf(s.fontSize) >= 0 ? s.fontSize : 24;
+          this.textSpeed = TEXT_SPEEDS.indexOf(s.textSpeed) >= 0 ? s.textSpeed : 35;
+          this.autoSpeed = s.autoSpeed === 0 || s.autoSpeed === 2 ? s.autoSpeed : 1;
+          this.autoEnabled = !!s.autoEnabled;
+          this.refreshSettings();
+        } catch (e) {}
+        this._settingsReady = true;
+        this.syncMusic();
+      },
+      fail: () => {
+        this._settingsReady = true;
+        this.syncMusic();
+      },
+      complete: () => {},
+    });
+
+    storage.get({
+      key: PREFIX + 'progress_v1',
+      default: '{}',
+      success: (data) => {
+        try {
+          const p = JSON.parse(data || '{}');
+          this._progress = p && typeof p === 'object' ? p : {};
+          this._viewedCgs = this._progress.viewedCgs && typeof this._progress.viewedCgs === 'object' ? this._progress.viewedCgs : {};
+          this._progressReady = true;
+          this.loading = false;
+          this.refreshTitleStatus();
+          this.syncMusic();
+        } catch (e) {
+          this.fail('通关记录读取失败');
+        }
+      },
+      fail: () => {
+        this._progressReady = true;
+        this.loading = false;
+        this.refreshTitleStatus();
+        this.syncMusic();
+      },
+      complete: () => {},
+    });
+
+    this.probeSavePresence();
+    console.log('AIR_RW5 title ready');
+  },
+
+  probeSavePresence() {
+    let idx = 0;
+    const checkNext = () => {
+      if (!this._alive || idx >= 30) {
+        this.hasAnySave = false;
+        this.refreshTitleStatus();
+        return;
+      }
+      storage.get({
+        key: PREFIX + 'slot_v1_' + (idx + 1),
+        default: '',
+        success: (data) => {
+          if (data) {
+            this.hasAnySave = true;
+            this.refreshTitleStatus();
+          } else {
+            idx++;
+            checkNext();
+          }
+        },
+        fail: () => {
+          idx++;
+          checkNext();
+        },
+      });
+    };
+    checkNext();
+  },
+
+  onShow() {
+    this._hidden = false;
+    if (this.mode === 'op') {
+      this._opening.resume();
+      this.syncMusic();
+      if (this.soundEnabled) this._music.playOpening(this._opening.position());
+    } else {
+      this.syncMusic();
+    }
+    this.armAuto();
+  },
+
+  onHide() {
+    this._hidden = true;
+    this._opening.pause();
+    this._music.stop();
+    this._touchReading = false;
+    this.clearTyping();
+    if (this.mode === 'play') {
+      this.displayText = this.fullText;
+      this.updateLines();
+    }
+    this.syncMusic();
+  },
+
+  onDestroy() {
+    this.teardownRuntime();
+    console.log('AIR_RW5 destroyed');
+  },
+
+  teardownRuntime() {
+    this._alive = false;
+    if (this._opening) this._opening.stop();
+    if (this._music) this._music.destroy();
+    this.stopAuto();
+    this.clearTyping();
+    this.sequence++;
+    this.slotSequence++;
+    this.openingSrc = '';
+    this.clearPlayStage();
+    this.clearGalleryCache();
+    this.clearSlotCache();
+  },
+
+  clearPlayStage() {
+    this.cachedFile = '';
+    this.frames = [];
+    if (this._sprites) this._sprites.clear();
+    this.portraits = [];
+    this._lastSprites = null;
+    this.dialogueLines = [];
+    this._dialogueLayout = null;
+    this._layoutText = '';
+    this._didScroll = false;
+  },
+
+  clearGalleryCache() {
+    this._galleryRaw = null;
+    this._gallery = [];
+    this.galleryTabs = [];
+    this.galleryTop = [];
+    this.galleryBottom = [];
+    this.cgSrc = '';
+  },
+
+  clearSlotCache() {
+    this._slotData = [];
+    this.slotRows = [];
+    this._pendingSave = null;
+  },
+
+  backgroundLoaded() {},
+  backgroundError() {
+    console.error('AIR_RW5 image failed', this.backgroundSrc);
+  },
+
+  clearTyping() {
+    this.clearAuto();
+    this._typingGeneration = (this._typingGeneration || 0) + 1;
+    if (this.timer !== null) {
+      clearTimeout(this.timer);
+      this.timer = null;
+    }
+  },
+
+  clearAuto() {
+    if (this._autoTimer != null) clearTimeout(this._autoTimer);
+    this._autoTimer = null;
+    this._autoGeneration = (this._autoGeneration || 0) + 1;
+  },
+
+  canAuto() {
+    return (
+      this.autoEnabled &&
+      this._alive &&
+      !this._hidden &&
+      !this._touchReading &&
+      !this.loading &&
+      !this.storageBusy &&
+      this.mode === 'play' &&
+      this.timer === null &&
+      this.displayText === this.fullText
+    );
+  },
+
+  armAuto() {
+    this.clearAuto();
+    if (!this.canAuto()) return;
+    const generation = this._autoGeneration;
+    const node = this.session.node;
+    const index = this.session.index;
+    this._autoTimer = setTimeout(() => {
+      if (generation !== this._autoGeneration) return;
+      this._autoTimer = null;
+      if (!this.canAuto() || this.session.node !== node || this.session.index !== index) return;
+      this.advance();
+    }, autoWait(this.autoSpeed, this.fullText.length));
+  },
+
+  stopAuto() {
+    this.autoEnabled = false;
+    this.clearAuto();
+    this.refreshSettings();
+  },
+
+  toggleAuto() {
+    this.autoEnabled = !this.autoEnabled;
+    this.clearAuto();
+    this.refreshSettings();
+    this.persistSettings();
+  },
+
+  toggleAutoPlay() {
+    this.toggleAuto();
+    this.armAuto();
+  },
+
+  cycleAutoSpeed() {
+    this.autoSpeed = (this.autoSpeed + 1) % 3;
+    this.refreshSettings();
+    this.persistSettings();
+  },
+
+  refreshTitleStatus() {
+    const p = this._progress || {};
+    this.titleBackgroundSrc = resolveTitleBackground(p);
+    this.titleStartBtnSrc = resolveTitleStartBtn(p);
+  },
+
+  syncProgress() {
+    if (this.session.progression === 'chapter') return;
+    const p = this.session.progress || {};
+    const cur = this._progress;
+    let changed = false;
+    for (let i = 0; i < CLEAR_KEYS.length; i++) {
+      const k = CLEAR_KEYS[i];
+      if (!!p[k] !== !!cur[k]) {
+        cur[k] = true;
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    this._progressDirty = true;
+    this.refreshTitleStatus();
+    this.writeProgress();
+  },
+
+  recordViewedAsset(src) {
+    if (!src || (src.indexOf('/common/images/cg/') !== 0 && src.indexOf('/common/images/bg/') !== 0)) return;
+    if (this._viewedCgs[src]) return;
+    this._viewedCgs[src] = 1;
+    this._progress.viewedCgs = this._viewedCgs;
+    this._progressDirty = true;
+    this.refreshTitleStatus();
+    this.writeProgress();
+  },
+
+  writeProgress() {
+    if (this._progressBusy || !this._progressDirty) return;
+    this._progressBusy = true;
+    this._progressDirty = false;
+    storage.set({
+      key: PREFIX + 'progress_v1',
+      value: JSON.stringify(this._progress),
+      success: () => {
+        this._progressBusy = false;
+        if (this._progressDirty) this.writeProgress();
+      },
+      fail: () => {
+        this._progressBusy = false;
+      },
+    });
+  },
+
+  startNew() {
+    if (this.loading || this.storageBusy) return;
+    this._subOrigin = 'game';
+    this._music.setScreenState('GAME', false);
+    this.clearGalleryCache();
+    this.clearSlotCache();
+    this.session = create(graph, this._progress);
+    this.clearPlayStage();
+    this.renderFrame();
+  },
+
+  startAirRoute() {
+    if (this.loading || this.storageBusy) return;
+    this._subOrigin = 'game';
+    this._music.setScreenState('GAME', false);
+    this.clearGalleryCache();
+    this.clearSlotCache();
+    this.session = create(graph, this._progress);
+    this.session.node = 'seen163_000000';
+    this.clearPlayStage();
+    this.renderFrame();
+  },
+
+  renderFrame() {
+    this.clearTyping();
+    let location;
+    try {
+      location = locate(graph, this.session);
+    } catch (e) {
+      this.fail(e.message);
+      return;
+    }
+    this.syncProgress();
+    if (location.type === 'op') {
+      this.loading = false;
+      this.playOpening(false);
+      return;
+    }
+    if (location.type === 'choice') {
+      this.loading = false;
+      this.options = location.items;
+      this._subOrigin = 'game';
+      this.mode = 'choice';
+      this.syncMusic();
+      return;
+    }
+    if (location.type === 'end') {
+      this.loading = false;
+      this._subOrigin = 'game';
+      this.mode = 'end';
+      this.syncMusic();
+      const nd = graph.nodes[this.session.node];
+      this.endingLabel = (nd && nd.title ? nd.title : this._chapterTitle || '故事') + ' · 阅读完毕';
+      this.clearPlayStage();
+      return;
+    }
+    this._chapterTitle = location.title || location.route || '';
+    if (!this.hasNextChapter) this.hasNextChapter = true;
+    if (this.cachedFile === location.file) {
+      this.showFrame(this.frames[location.index]);
+      return;
+    }
+    this.loading = true;
+    const token = ++this.sequence;
+    file.readText({
+      uri: '/common/story/' + location.file,
+      success: (data) => {
+        if (token !== this.sequence) return;
+        try {
+          const frames = decodeChunk(JSON.parse(data.text));
+          if (!frames[location.index]) throw Error('剧情数据格式错误');
+          this.frames = frames;
+          this.cachedFile = location.file;
+          this.showFrame(frames[location.index]);
+        } catch (e) {
+          this.fail(e.message);
+        }
+      },
+      fail: (data, code) => {
+        if (token === this.sequence) this.fail('剧情读取失败：' + code);
+      },
+      complete: () => {},
+    });
+  },
+
+  showFrame(frame) {
+    if (!frame) {
+      this.fail('剧情下标无效');
+      return;
+    }
+    const wasPlay = this.mode === 'play';
+    if (this.loading) this.loading = false;
+    if (!wasPlay) {
+      this._subOrigin = 'game';
+      this.mode = 'play';
+      this.syncMusic();
+    }
+    const nextBg = frame.art.background;
+    if (this.backgroundSrc !== nextBg) {
+      this.backgroundSrc = nextBg;
+      this.recordViewedAsset(nextBg);
+    }
+    const nextSprites = this._sprites.setFrameSprites(frame.art.sprites || []);
+    if (nextSprites !== this._lastSprites) {
+      this.portraits = nextSprites;
+      this._lastSprites = nextSprites;
+    }
+    this.chapterLabel = formatDateLabel(frame.date);
+    const nextSpeaker = frame.speaker || '';
+    if (this.speaker !== nextSpeaker) this.speaker = nextSpeaker;
+    const nextText = frame.text || '';
+    this.fullText = nextText;
+    this.session.preview = nextText.slice(0, 80);
+    const shouldResetScroll = this._didScroll || (this._dialogueLayout && this._dialogueLayout.length > 4);
+    this._touchReading = false;
+    this._dialogueDragged = false;
+    this._dialogueTouch = null;
+    this._didScroll = false;
+    if (shouldResetScroll) {
+      try {
+        this.$element('dialogue-scroll').scrollTo({ index: 0 });
+      } catch (e) {}
+    }
+    const speed = this.textSpeed;
+    if (speed === 0 || this._hidden || !nextText) {
+      this.displayText = nextText;
+      this.updateLines();
+      this.armAuto();
+      return;
+    }
+    this.displayText = '';
+    this.updateLines();
+    const generation = this._typingGeneration;
+    const tick = () => {
+      if (!this._alive || this._hidden || this.mode !== 'play' || generation !== this._typingGeneration) return;
+      const step = this.fullText.codePointAt(this.displayText.length) > 65535 ? 2 : 1;
+      this.displayText = this.fullText.slice(0, this.displayText.length + step);
+      this.updateLines();
+      if (this.displayText.length < this.fullText.length) {
+        this.timer = setTimeout(tick, speed);
+      } else {
+        this.timer = null;
+        this.armAuto();
+      }
+    };
+    tick();
+  },
+
+  advance() {
+    if (this.loading || this.mode !== 'play') return;
+    this.clearAuto();
+    if (this.timer !== null) {
+      this.clearTyping();
+      this.displayText = this.fullText;
+      this.updateLines();
+      this.armAuto();
+      return;
+    }
+    try {
+      advance(graph, this.session);
+      this.renderFrame();
+    } catch (e) {
+      this.fail(e.message);
+    }
+  },
+
+  dialogueTouchStart(event) {
+    this._touchReading = true;
+    this.clearAuto();
+    const touch = event.touches && event.touches[0];
+    this._dialogueDragged = false;
+    this._dialogueTouch = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  },
+
+  dialogueTouchMove(event) {
+    const touch = event.touches && event.touches[0];
+    const start = this._dialogueTouch;
+    if (touch && start && (Math.abs(touch.clientX - start.x) > 10 || Math.abs(touch.clientY - start.y) > 10)) {
+      this._dialogueDragged = true;
+    }
+  },
+
+  dialogueTouchEnd() {
+    this._touchReading = false;
+    this.armAuto();
+  },
+
+  dialogueTap() {
+    if (!this._dialogueDragged) this.advance();
+  },
+
+  dialogueScrolled() {
+    this._didScroll = true;
+    if (this.mode === 'play' && this.autoEnabled && !this._touchReading) this.armAuto();
+  },
+
+  pick(index) {
+    if (this.loading || this.mode !== 'choice') return;
+    try {
+      choose(graph, this.session, index);
+      this.renderFrame();
+    } catch (e) {
+      this.fail(e.message);
+    }
+  },
+
+  goBack() {
+    if (this.loading || this.mode !== 'play') return;
+    this.stopAuto();
+    try {
+      previous(graph, this.session);
+      this.renderFrame();
+    } catch (e) {
+      this.fail(e.message);
+    }
+  },
+
+  showMenu() {
+    if (this.loading || !this.session) return;
+    this.clearTyping();
+    this.displayText = this.fullText;
+    this.updateLines();
+    this.resumeMode = this.mode;
+    this._subOrigin = 'game';
+    this.mode = 'menu';
+    this.syncMusic();
+  },
+
+  resume() {
+    this._subOrigin = 'game';
+    this.mode = this.resumeMode || 'play';
+    this.syncMusic();
+    this.armAuto();
+  },
+
+  goNextChapter() {
+    if (this.loading || this.mode !== 'menu') return;
+    try {
+      this._sprites.apply({ op: 'CHAPTER_JUMP' });
+      this.portraits = [];
+      this._lastSprites = null;
+      skipChapter(graph, this.session);
+      this.renderFrame();
+    } catch (e) {
+      this.fail(e.message);
+    }
+  },
+
+  swipe(event) {
+    if (this.mode === 'play' && event.direction === 'left') this.advance();
+  },
+
+  continueGame() {
+    this._subOrigin = 'title';
+    this.openSlots('load');
+  },
+  saveGame() {
+    this._subOrigin = 'game';
+    this.openSlots('save');
+  },
+  loadGame() {
+    this._subOrigin = 'game';
+    this.openSlots('load');
+  },
+
+  openSlots(role) {
+    if (this.loading || this.storageBusy) return;
+    this.clearTyping();
+    if (this.mode === 'play' && this.displayText !== this.fullText) {
+      this.displayText = this.fullText;
+      this.updateLines();
+    }
+    this._slotRole = role;
+    this._slotsReturnMode = this.mode === 'menu' ? this.resumeMode || 'play' : this.mode;
+    this._subOrigin = this._slotsReturnMode === 'title' ? 'title' : 'game';
+    this.mode = 'slots';
+    this.syncMusic();
+    this.slotPage = 0;
+    this.slotTitle = role === 'save' ? '保存进度（30 槽位）' : '读取进度（30 槽位）';
+    this._slotData = [];
+    this.loading = true;
+    const token = ++this.slotSequence;
+    const read = (index) => {
+      if (token !== this.slotSequence) return;
+      if (index >= 30) {
+        this.loading = false;
+        this.refreshSlots();
+        return;
+      }
+      storage.get({
+        key: PREFIX + 'slot_v1_' + (index + 1),
+        default: '',
+        success: (data) => {
+          if (token !== this.slotSequence) return;
+          try {
+            this._slotData[index] = data ? JSON.parse(data) : null;
+          } catch (e) {
+            this._slotData[index] = { invalid: true };
+          }
+          read(index + 1);
+        },
+        fail: () => {
+          if (token !== this.slotSequence) return;
+          this._slotData[index] = null;
+          read(index + 1);
+        },
+      });
+    };
+    read(0);
+  },
+
+  refreshSlots() {
+    const start = this.slotPage * 5;
+    const rows = [];
+    for (let i = 0; i < 5; i++) {
+      const idx = start + i;
+      const d = this._slotData[idx];
+      const occupied = !!(d && !d.invalid);
+      rows.push({
+        index: idx,
+        number: idx + 1,
+        occupied,
+        title: '槽位 ' + (idx + 1) + (occupied ? '' : ' · 空'),
+        meta: occupied ? d.title || d.node || '已保存' : d && d.invalid ? '存档损坏' : '点击' + (this._slotRole === 'save' ? '写入' : '跳过'),
+        preview: occupied ? displayPreview(d.preview || '', 22) : '',
+      });
+    }
+    this.slotRows = rows;
+    this.slotPageLabel = '第 ' + (this.slotPage + 1) + ' / 6 页';
+  },
+
+  previousSlotPage() {
+    if (this.slotPage > 0) {
+      this.slotPage--;
+      this.refreshSlots();
+    }
+  },
+  nextSlotPage() {
+    if (this.slotPage < 5) {
+      this.slotPage++;
+      this.refreshSlots();
+    }
+  },
+  closeSlots() {
+    this.slotSequence++;
+    this.loading = false;
+    this.mode = this._slotsReturnMode || 'title';
+    this._subOrigin = this.mode === 'title' ? 'title' : 'game';
+    this.syncMusic();
+  },
+
+  selectSlot(index) {
+    if (this.loading || this.storageBusy) return;
+    if (this._slotRole === 'save') {
+      const existing = this._slotData[index];
+      if (existing && !existing.invalid) {
+        this._pendingSave = index;
+        this.overwriteTitle = '覆盖槽位 ' + (index + 1);
+        this.overwriteDetail = (existing.title || '') + '\n' + displayPreview(existing.preview || '', 40);
+        this.mode = 'overwrite';
+        return;
+      }
+      this.writeSlot(index);
+      return;
+    }
+    const saved = this._slotData[index];
+    if (!saved || saved.invalid) {
+      this.toast('该槽位为空');
+      return;
+    }
+    try {
+      this.session = restore(graph, saved);
+      this._subOrigin = 'game';
+      this._music.setScreenState('GAME', false);
+      this.clearPlayStage();
+      this.renderFrame();
+    } catch (e) {
+      this.toast(e.message || '读取失败');
+    }
+  },
+
+  confirmOverwrite() {
+    if (this._pendingSave == null) return;
+    const idx = this._pendingSave;
+    this._pendingSave = null;
+    this.writeSlot(idx);
+  },
+
+  cancelOverwrite() {
+    this._pendingSave = null;
+    this.mode = 'slots';
+  },
+
+  writeSlot(index) {
+    this.storageBusy = true;
+    const payload = Object.assign(checkpoint(this.session), {
+      title: this._chapterTitle || this.chapterLabel || (graph.nodes[this.session.node] && graph.nodes[this.session.node].title) || '',
+      savedAt: Date.now(),
+    });
+    storage.set({
+      key: PREFIX + 'slot_v1_' + (index + 1),
+      value: JSON.stringify(payload),
+      success: () => {
+        this.storageBusy = false;
+        this._slotData[index] = payload;
+        this.hasAnySave = true;
+        this.refreshTitleStatus();
+        this.toast('已保存到槽位 ' + (index + 1));
+        this.mode = 'slots';
+        this.refreshSlots();
+      },
+      fail: () => {
+        this.storageBusy = false;
+        this.toast('保存失败');
+      },
+    });
+  },
+
+  openGalleryMenu() {
+    this._subOrigin = 'title';
+    this.mode = 'galleryMenu';
+    this.syncMusic();
+  },
+
+  openGallery() {
+    this._subOrigin = 'title';
+    this.mode = 'gallery';
+    this.syncMusic();
+    if (this._galleryRaw) {
+      this.applyGalleryTab();
+      return;
+    }
+    this.loading = true;
+    file.readText({
+      uri: '/common/gallery.txt',
+      success: (data) => {
+        this.loading = false;
+        try {
+          this._galleryRaw = JSON.parse(data.text);
+          this.galleryTabs = this._galleryRaw.tabs || [];
+          this.applyGalleryTab();
+        } catch (e) {
+          this.fail('鉴赏数据读取失败');
+        }
+      },
+      fail: () => {
+        this.loading = false;
+        this.fail('鉴赏数据读取失败');
+      },
+    });
+  },
+
+  toggleGalleryUnlockMode() {
+    this._galleryShowAll = !this._galleryShowAll;
+    this.galleryModeLabel = this._galleryShowAll ? '全部预览' : '仅已解锁';
+    this.applyGalleryTab();
+  },
+
+  selectGalleryTab(tabId) {
+    this._galleryTab = tabId;
+    this.galleryTab = tabId;
+    this.galleryPage = 0;
+    this.applyGalleryTab();
+  },
+
+  isGroupUnlocked(group) {
+    if (this._galleryShowAll) return true;
+    const p = this._progress || {};
+    if (this.galleryTab === 'misuzu' && p.misuzuClear) return true;
+    if (this.galleryTab === 'kano' && p.kanoClear) return true;
+    if (this.galleryTab === 'minagi' && p.minagiClear) return true;
+    if (this.galleryTab === 'air' && (p.summerClear || p.airClear)) return true;
+    const vars = group.variants || [];
+    for (let i = 0; i < vars.length; i++) {
+      if (this._viewedCgs[vars[i]]) return true;
+    }
+    return false;
+  },
+
+  applyGalleryTab() {
+    const tab = (this.galleryTabs || []).find((t) => t.id === this._galleryTab) || (this.galleryTabs || [])[0];
+    this._gallery = tab ? tab.groups || [] : [];
+    const pages = Math.max(1, Math.ceil(this._gallery.length / 4));
+    this.galleryPage = Math.max(0, Math.min(pages - 1, this.galleryPage));
+    const slice = this._gallery.slice(this.galleryPage * 4, this.galleryPage * 4 + 4).map((g, i) => {
+      const idx = this.galleryPage * 4 + i;
+      const unlocked = this.isGroupUnlocked(g);
+      return {
+        key: this.galleryTab + ':' + idx,
+        index: idx,
+        unlocked,
+        src: unlocked ? g.variants[0] : '/common/images/bg_black.jpg',
+        label: unlocked ? (g.key || '') + ' (' + g.variants.length + ')' : '未解锁',
+      };
+    });
+    this.galleryTop = slice.slice(0, 2);
+    this.galleryBottom = slice.slice(2, 4);
+    this.galleryPageLabel = '第 ' + (this.galleryPage + 1) + ' / ' + pages + ' 页';
+  },
+
+  previousGalleryPage() {
+    if (this.galleryPage > 0) {
+      this.galleryPage--;
+      this.applyGalleryTab();
+    }
+  },
+  nextGalleryPage() {
+    this.galleryPage++;
+    this.applyGalleryTab();
+  },
+
+  viewCg(index) {
+    const g = this._gallery[index];
+    if (!g) return;
+    if (!this.isGroupUnlocked(g)) {
+      this.toast('通关对应路线或阅读至该场景即可解锁（右上角可切换预览）');
+      return;
+    }
+    this.cgIndex = index;
+    this.cgVariant = 0;
+    this._subOrigin = 'title';
+    this.mode = 'cg';
+    this.syncMusic();
+    this.refreshCg();
+  },
+
+  refreshCg() {
+    const g = this._gallery[this.cgIndex];
+    if (!g) return;
+    const vars = g.variants || [];
+    this.cgVariant = this.cgVariant % Math.max(1, vars.length);
+    this.cgSrc = vars[this.cgVariant] || '';
+    this.cgLabel = (g.key || 'CG') + ' · 差分 ' + (this.cgVariant + 1) + '/' + vars.length + '（点击画面切换）';
+  },
+
+  cycleCg() {
+    this.cgVariant++;
+    this.refreshCg();
+  },
+  previousCg() {
+    if (this.cgIndex > 0) {
+      this.cgIndex--;
+      this.cgVariant = 0;
+      this.refreshCg();
+    }
+  },
+  nextCg() {
+    if (this.cgIndex + 1 < this._gallery.length) {
+      this.cgIndex++;
+      this.cgVariant = 0;
+      this.refreshCg();
+    }
+  },
+  backToGallery() {
+    this._subOrigin = 'title';
+    this.mode = 'gallery';
+    this.syncMusic();
+  },
+
+  refreshSettings() {
+    this.soundLabel = '标题音乐：' + (this.soundEnabled ? '开启' : '关闭');
+    this.speedLabel = '显示方式：' + (TEXT_SPEED_NAMES[this.textSpeed] || '标准逐字');
+    const sizeName = this.fontSize === 28 ? '大号' : this.fontSize === 26 ? '舒适' : '标准';
+    this.fontLabel = '字号：' + this.fontSize + ' (' + sizeName + ')';
+    this.autoLabel = '自动播放：' + (this.autoEnabled ? '开启' : '关闭');
+    this.autoSpeedLabel = '自动速度：' + autoSpeeds[this.autoSpeed];
+  },
+
+  persistSettings() {
+    storage.set({
+      key: PREFIX + 'settings_v1',
+      value: JSON.stringify({
+        soundEnabled: this.soundEnabled,
+        fontSize: this.fontSize,
+        textSpeed: this.textSpeed,
+        autoSpeed: this.autoSpeed,
+        autoEnabled: this.autoEnabled,
+      }),
+      success: () => {},
+      fail: () => {},
+      complete: () => {},
+    });
+  },
+
+  toggleSpeed() {
+    const idx = TEXT_SPEEDS.indexOf(this.textSpeed);
+    this.textSpeed = TEXT_SPEEDS[(idx + 1) % TEXT_SPEEDS.length];
+    this.refreshSettings();
+    this.persistSettings();
+  },
+
+  toggleFont() {
+    const idx = FONT_SIZES.indexOf(this.fontSize);
+    this.fontSize = FONT_SIZES[(idx + 1) % FONT_SIZES.length];
+    this.sizeDialogue();
+    this.updateLines();
+    this.refreshSettings();
+    this.persistSettings();
+  },
+
+  sizeDialogue() {
+    const columns = this.fontSize === 28 ? 13 : this.fontSize === 26 ? 14 : 15;
+    const lh = this.fontSize === 28 ? 40 : this.fontSize === 26 ? 39 : 38;
+    const lines = String(this.fullText || '')
+      .split('\n')
+      .reduce((count, line) => count + Math.max(1, Math.ceil(line.length / columns)), 0);
+    this.lineHeight = lh;
+    this.dialogueHeight = Math.max(4, lines) * lh;
+  },
+
+  exitApplication() {
+    if (this.storageBusy) return;
+    this.teardownRuntime();
+    if (this.$app && typeof this.$app.exit === 'function') this.$app.exit();
+  },
+
+  toTitle() {
+    if (this.storageBusy) return;
+    this.stopAuto();
+    this.syncProgress();
+    this.writeProgress();
+    this._opening.stop();
+    this._openingActive = false;
+    this.openingSrc = '';
+    this.clearTyping();
+    this.sequence++;
+    this.slotSequence++;
+    this.loading = false;
+    this.clearPlayStage();
+    this.clearGalleryCache();
+    this.clearSlotCache();
+    this._subOrigin = 'title';
+    this.mode = 'title';
+    this.refreshTitleStatus();
+    this.syncMusic();
+  },
+
+  syncMusic() {
+    if (!this._music) return;
+    const ready = this._alive && !this._hidden && this._settingsReady && this._progressReady;
+    const screenState = resolveScreenState(this.mode, this._subOrigin);
+    if (!ready) {
+      this._music.setScreenState('GAME', false);
+      return;
+    }
+    this._music.setScreenState(screenState, this.soundEnabled);
+  },
+
+  toggleSound() {
+    this.soundEnabled = !this.soundEnabled;
+    if (this.soundEnabled) this._music.retry();
+    this.refreshSettings();
+    this.persistSettings();
+    this.syncMusic();
+  },
+
+  openConfig() {
+    this._configReturnMode = this.mode === 'menu' ? 'menu' : 'title';
+    this._subOrigin = this._configReturnMode === 'title' ? 'title' : 'game';
+    this.mode = 'config';
+    this.syncMusic();
+    this.refreshSettings();
+  },
+
+  closeConfig() {
+    if (this._configReturnMode === 'menu') {
+      this._subOrigin = 'game';
+      this.mode = 'menu';
+      this.syncMusic();
+      return;
+    }
+    this.toTitle();
+  },
+
+  openDirectory() {
+    this._subOrigin = 'title';
+    this._directoryRoute = '';
+    this._directoryPage = 0;
+    this.mode = 'directory';
+    this.syncMusic();
+    this.refreshDirectory();
+  },
+
+  openScenarioSelect() {
+    if (this.loading || this.storageBusy) return;
+    this._subOrigin = 'title';
+    this.mode = 'scenario';
+    this.refreshScenarioSelect();
+    this.syncMusic();
+  },
+
+  refreshScenarioSelect() {
+    const hints = {
+      Dream: '',
+      Summer: '需先通关 Dream 篇',
+      Air: '需先通关 Summer 篇',
+      初空之章: '需先通关 Air 篇',
+    };
+    const defaultEntries = {
+      Dream: 'seen170_000000',
+      Summer: 'seen700_000000',
+      Air: 'seen163_000000',
+      初空之章: 'seen800_000000',
+    };
+    this.scenarioRows = (graph.routes || []).map((r) => {
+      const unlocked = this.isRouteUnlocked(r.id);
+      const slug = ROUTE_ICONS[r.id] || 'dream';
+      return {
+        id: r.id,
+        title: r.title,
+        entry: r.entry || defaultEntries[r.id] || graph.initial,
+        unlocked,
+        hint: hints[r.id] || '尚未解锁',
+        icon: '/common/ui/btn/story_' + slug + '_' + (unlocked ? 'active' : 'disabled') + '.png',
+      };
+    });
+  },
+
+  pickScenario(index) {
+    const item = this.scenarioRows[index];
+    if (!item || this.loading || this.storageBusy) return;
+    if (!item.unlocked) {
+      this.toast(item.hint);
+      return;
+    }
+    this._subOrigin = 'game';
+    this._music.setScreenState('GAME', false);
+    this.clearGalleryCache();
+    this.clearSlotCache();
+    this.session = create(graph, this._progress);
+    this.session.node = item.entry;
+    this.session.index = 0;
+    this.session.progression = 'story';
+    this.clearPlayStage();
+    this.renderFrame();
+  },
+
+  isRouteUnlocked(routeId) {
+    const p = this._progress || {};
+    if (routeId === 'Dream') return true;
+    if (routeId === 'Summer') return !!(p.dreamClear || p.summerClear || p.airClear);
+    if (routeId === 'Air') return !!(p.summerClear || p.airClear);
+    if (routeId === '初空之章') return !!(p.airClear || p.soraClear);
+    return true;
+  },
+
+  refreshDirectory() {
+    let all;
+    if (!this._directoryRoute) {
+      all = (graph.routes || []).map((r) => {
+        const unlocked = this.isRouteUnlocked(r.id);
+        const slug = ROUTE_ICONS[r.id] || 'dream';
+        return {
+          title: r.title,
+          icon: '/common/ui/btn/story_' + slug + '_' + (unlocked ? 'active' : 'disabled') + '.png',
+          route: r.id,
+          unlocked,
+        };
+      });
+    } else {
+      const unlocked = this.isRouteUnlocked(this._directoryRoute);
+      all = (graph.chapters || [])
+        .filter((x) => x.route === this._directoryRoute)
+        .map((x) => ({
+          title: x.title,
+          icon: '',
+          node: x.node,
+          unlocked,
+        }));
+    }
+    this.directoryTitle = this._directoryRoute ? this._directoryRoute + ' · 章节' : '篇章目录';
+    const pages = Math.max(1, Math.ceil(all.length / 4));
+    this._directoryPage = Math.max(0, Math.min(pages - 1, this._directoryPage));
+    this.directoryRows = all.slice(this._directoryPage * 4, this._directoryPage * 4 + 4).map((x, i) =>
+      Object.assign({}, x, {
+        id: (this._directoryRoute || 'routes') + ':' + this._directoryPage + ':' + i,
+      }),
+    );
+    this.directoryPageLabel = '第 ' + (this._directoryPage + 1) + ' / ' + pages + ' 页';
+  },
+
+  pickDirectory(index) {
+    const item = this.directoryRows[index];
+    if (!item) return;
+    if (item.route) {
+      this._directoryRoute = item.route;
+      this._directoryPage = 0;
+      this.refreshDirectory();
+      return;
+    }
+    this._subOrigin = 'game';
+    this._music.setScreenState('GAME', false);
+    this._sprites.apply({ op: 'CHAPTER_JUMP' });
+    this.clearGalleryCache();
+    this.clearSlotCache();
+    this.session = create(graph, this._progress);
+    this.session.node = item.node;
+    this.session.progression = 'chapter';
+    this.cachedFile = '';
+    this.frames = [];
+    this.portraits = [];
+    this._lastSprites = null;
+    this.renderFrame();
+  },
+
+  previousDirectoryPage() {
+    if (this._directoryPage > 0) {
+      this._directoryPage--;
+      this.refreshDirectory();
+    }
+  },
+  nextDirectoryPage() {
+    this._directoryPage++;
+    this.refreshDirectory();
+  },
+  backDirectory() {
+    if (this._directoryRoute) {
+      this._directoryRoute = '';
+      this._directoryPage = 0;
+      this.refreshDirectory();
+    } else {
+      this.openGalleryMenu();
+    }
+  },
+
+  playOpening(extra) {
+    if (this._openingActive) return;
+    this.clearTyping();
+    this._openingExtra = extra;
+    this._openingReturnMode = this.mode === 'galleryMenu' ? 'galleryMenu' : 'title';
+    this._openingActive = true;
+    this._music.stop();
+    this.mode = 'op';
+    this._opening.reset();
+    this._opening.resume();
+    if (this.soundEnabled) this._music.playOpening(0);
+  },
+
+  playExtraOpening() {
+    this.playOpening(true);
+  },
+
+  finishOpening() {
+    if (!this._openingActive) return;
+    this._openingActive = false;
+    this._opening.stop();
+    this._music.stop();
+    this.openingSrc = '';
+    if (this._openingExtra) {
+      this._music.retry();
+      this._subOrigin = 'title';
+      this.mode = this._openingReturnMode || 'title';
+      this.syncMusic();
+      return;
+    }
+    try {
+      this._subOrigin = 'game';
+      advance(graph, this.session);
+      this.renderFrame();
+    } catch (e) {
+      this.fail(e.message);
+    }
+  },
+
+  updateLines() {
+    const shown = String(this.displayText || '');
+    const source = this.fullText && this.fullText.indexOf(shown) === 0 ? this.fullText : shown;
+    if (this._layoutText !== source || this._layoutFont !== this.fontSize) {
+      this._layoutEpoch = (this._layoutEpoch || 0) + 1;
+      let line = '';
+      let width = 0;
+      let start = 0;
+      const out = [];
+      const max = 368 / this.fontSize;
+      for (let i = 0; i < source.length; ) {
+        const cp = source.codePointAt(i);
+        const c = String.fromCodePoint(cp);
+        const step = c.length;
+        if (c === '\n') {
+          out.push({ start, end: i, text: line });
+          line = '';
+          width = 0;
+          i += step;
+          start = i;
+          continue;
+        }
+        const cw = cp < 128 ? 0.56 : 1;
+        if (line && width + cw > max) {
+          out.push({ start, end: i, text: line });
+          line = c;
+          width = cw;
+          start = i;
+        } else {
+          line += c;
+          width += cw;
+        }
+        i += step;
+      }
+      if (line || !out.length) out.push({ start, end: source.length, text: line });
+      this._dialogueLayout = out;
+      this._layoutText = source;
+      this._layoutFont = this.fontSize;
+    }
+    const layout = this._dialogueLayout;
+    const epoch = this._layoutEpoch || 0;
+    const lh = this.fontSize === 28 ? 40 : this.fontSize === 26 ? 39 : 38;
+    const totalRows = Math.max(4, layout.length);
+    this.lineHeight = lh;
+    this.dialogueHeight = totalRows * lh;
+    const rows = layout.map((r, i) => {
+      const text = shown.length >= r.end ? r.text : shown.length > r.start ? shown.slice(r.start) : '';
+      return {
+        id: 'e' + epoch + ':f' + this.fontSize + ':' + i + ':' + text.length,
+        text,
+      };
+    });
+    while (rows.length < totalRows) {
+      rows.push({
+        id: 'e' + epoch + ':f' + this.fontSize + ':pad:' + rows.length,
+        text: '',
+      });
+    }
+    this.dialogueLines = rows;
+  },
+
+  toast(msg) {
+    try {
+      prompt.showToast({ message: msg });
+    } catch (e) {}
+  },
+
+  fail(msg) {
+    this.stopAuto();
+    this.clearTyping();
+    this.loading = false;
+    this.errorText = msg || '未知错误';
+    this._subOrigin = 'game';
+    this.mode = 'error';
+    this.syncMusic();
+  },
+};
+</script>
+
+<style>
+@font-face {
+  font-family: airfont;
+  src: url('/common/air-text.ttf');
+}
+
+.page {
+  width: 432px;
+  height: 514px;
+  background-color: #f4f9ff;
+  position: relative;
+}
+
+.title-art {
+  width: 432px;
+  height: 243px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.title-background {
+  width: 432px;
+  height: 243px;
+}
+
+.title-lower-bg {
+  width: 432px;
+  height: 271px;
+  position: absolute;
+  left: 0px;
+  top: 243px;
+}
+
+.title-panel {
+  width: 432px;
+  height: 271px;
+  position: absolute;
+  left: 0px;
+  top: 243px;
+  padding: 12px 32px 24px 32px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-btn {
+  width: 240px;
+  height: 32px;
+  background-color: transparent;
+  border-width: 0px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-btn-img {
+  width: 220px;
+  height: 28px;
+}
+
+.art {
+  width: 432px;
+  height: 243px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+.background {
+  width: 432px;
+  height: 243px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.portrait-group {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 432px;
+  height: 243px;
+}
+
+.body {
+  position: absolute;
+}
+
+.dialogue-panel {
+  width: 432px;
+  height: 271px;
+  position: absolute;
+  left: 0px;
+  top: 243px;
+}
+
+.dialogue-bg-img {
+  width: 432px;
+  height: 271px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.dialogue-content {
+  width: 432px;
+  height: 271px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  flex-direction: column;
+}
+
+.speaker-row {
+  width: 432px;
+  height: 40px;
+  padding: 0px 32px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.speaker {
+  font-size: 19px;
+  color: #1c5ba6;
+  font-weight: bold;
+  font-family: airfont;
+}
+
+.chapter {
+  font-size: 13px;
+  color: #567aa6;
+  font-family: airfont;
+}
+
+.dialogue-body {
+  width: 432px;
+  height: 231px;
+  position: relative;
+}
+
+.dialogue-scroll {
+  width: 368px;
+  height: 148px;
+  position: absolute;
+  left: 32px;
+  top: 6px;
+  padding: 0px;
+}
+
+.auto-badge {
+  position: absolute;
+  left: 184px;
+  top: 154px;
+  width: 64px;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #3a86d6;
+  border-radius: 9px;
+}
+
+.dialogue-lines {
+  width: 368px;
+  flex-direction: column;
+}
+
+.dialogue-row {
+  width: 368px;
+  flex-direction: column;
+}
+
+.dialogue-line {
+  width: 368px;
+  color: #1f2e42;
+  font-family: airfont;
+}
+
+.dialogue-rule {
+  width: 368px;
+  height: 1px;
+  background-color: #d6e6f7;
+}
+
+.toolbar {
+  width: 432px;
+  height: 40px;
+  position: absolute;
+  left: 0px;
+  top: 174px;
+  padding: 0px 32px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tool {
+  font-size: 15px;
+  color: #1e569b;
+  padding: 6px 12px;
+  background-color: #ffffff;
+  border-width: 1px;
+  border-color: #6ea9e6;
+  border-radius: 10px;
+  font-family: airfont;
+}
+
+.tool-center {
+  color: #365272;
+  border-color: #b4cde8;
+}
+
+.full-panel {
+  width: 432px;
+  height: 514px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.panel-bg-img {
+  width: 432px;
+  height: 514px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.panel-inner {
+  width: 432px;
+  height: 514px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  padding: 26px 32px 24px 32px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.panel-title {
+  width: 368px;
+  text-align: center;
+  font-size: 21px;
+  color: #1e4b85;
+  font-weight: bold;
+  margin-bottom: 6px;
+  font-family: airfont;
+}
+
+.panel-divider {
+  width: 368px;
+  height: 1px;
+  background-color: #bfd8f2;
+  margin-bottom: 8px;
+}
+
+.panel-subtitle {
+  font-size: 14px;
+  color: #537499;
+  margin-bottom: 8px;
+  font-family: airfont;
+}
+
+.choice-list {
+  width: 360px;
+  height: 332px;
+  flex-direction: column;
+}
+
+.choice-bar-wrap {
+  width: 360px;
+  height: 54px;
+  margin-bottom: 14px;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+
+.choice-bar-bg {
+  width: 360px;
+  height: 54px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.choice-bar-text {
+  font-size: 19px;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
+  font-family: airfont;
+}
+
+.small-action {
+  margin-top: 8px;
+  padding: 8px 24px;
+  font-size: 16px;
+  color: #2f5480;
+  background-color: #edf5ff;
+  border-width: 1px;
+  border-color: #9dc2ea;
+  border-radius: 8px;
+  font-family: airfont;
+}
+
+.menu-grid {
+  width: 368px;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.menu-action {
+  width: 344px;
+  height: 42px;
+  line-height: 42px;
+  text-align: center;
+  font-size: 17px;
+  color: #20497a;
+  background-color: #ffffff;
+  border-width: 2px;
+  border-color: #5a9ce0;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-family: airfont;
+}
+
+.reading-action {
+  height: 36px;
+  line-height: 36px;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.primary-bg {
+  background-color: #3a86d6;
+  border-color: #286cb8;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.muted {
+  background-color: #eef5fd;
+  border-color: #b7cee6;
+  color: #466282;
+}
+
+.slot-list {
+  width: 360px;
+  height: 320px;
+  flex-direction: column;
+}
+
+.slot-card {
+  width: 360px;
+  height: 60px;
+  padding: 4px 12px;
+  border-width: 2px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  flex-direction: column;
+}
+
+.slot-title {
+  font-size: 15px;
+  color: #1c579c;
+  font-weight: bold;
+  font-family: airfont;
+}
+
+.slot-meta {
+  font-size: 13px;
+  color: #334e6d;
+  font-family: airfont;
+}
+
+.slot-preview {
+  font-size: 12px;
+  color: #657f9c;
+  font-family: airfont;
+}
+
+.confirm-text {
+  width: 344px;
+  font-size: 17px;
+  color: #2d445f;
+  text-align: center;
+  margin: 24px 0px;
+  font-family: airfont;
+}
+
+.gallery-head {
+  width: 360px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.gallery-divider {
+  width: 360px;
+  height: 1px;
+  background-color: #bfd8f2;
+  margin-bottom: 8px;
+}
+
+.gallery-title {
+  font-size: 21px;
+  color: #1e4b85;
+  font-weight: bold;
+  font-family: airfont;
+}
+
+.cg-mode-pill {
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #ffffff;
+  background-color: #3a86d6;
+  border-radius: 8px;
+  font-family: airfont;
+}
+
+.tab-row {
+  width: 368px;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.tab-chip {
+  padding: 5px 8px;
+  font-size: 13px;
+  border-radius: 6px;
+  font-family: airfont;
+}
+
+.gallery-row {
+  width: 364px;
+  height: 136px;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.gallery-card {
+  width: 176px;
+  height: 132px;
+  background-color: #f7fbff;
+  border-width: 2px;
+  border-color: #9dc2ea;
+  border-radius: 8px;
+  padding: 4px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gallery-thumb {
+  width: 164px;
+  height: 92px;
+}
+
+.gallery-caption {
+  font-size: 13px;
+  color: #2f5178;
+  margin-top: 5px;
+  text-align: center;
+  font-family: airfont;
+}
+
+.cg-panel {
+  width: 432px;
+  height: 514px;
+  background-color: #0e1726;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cg-image {
+  width: 432px;
+  height: 286px;
+}
+
+.cg-caption {
+  font-size: 15px;
+  color: #c8e2ff;
+  margin: 18px 0px;
+  font-family: airfont;
+}
+
+.cg-controls {
+  width: 360px;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.directory-list {
+  width: 356px;
+  height: 296px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.directory-card {
+  width: 356px;
+  height: 60px;
+  background-color: #ffffff;
+  border-width: 2px;
+  border-color: #5a9ce0;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.directory-icon {
+  width: 220px;
+  height: 32px;
+}
+
+.scenario-list {
+  width: 344px;
+  height: 296px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scenario-btn {
+  width: 260px;
+  height: 44px;
+  background-color: transparent;
+  border-width: 0px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.scenario-btn-img {
+  width: 220px;
+  height: 32px;
+}
+
+.directory-text {
+  font-size: 17px;
+  text-align: center;
+  font-family: airfont;
+}
+
+.pager {
+  width: 360px;
+  height: 44px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pager-action {
+  padding: 8px 16px;
+  font-size: 15px;
+  color: #1f5394;
+  background-color: #edf5ff;
+  border-width: 1px;
+  border-color: #79b0ea;
+  border-radius: 8px;
+  font-family: airfont;
+}
+
+.opening-screen {
+  width: 432px;
+  height: 514px;
+  background-color: #000000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.opening-viewport {
+  width: 432px;
+  height: 243px;
+  position: relative;
+  overflow: hidden;
+}
+
+.opening-sheet {
+  width: 432px;
+  height: 243px;
+  position: absolute;
+}
+
+.opening-hint {
+  margin-top: 24px;
+  font-size: 15px;
+  color: #8cc4ff;
+  font-family: airfont;
+}
+
+.loading {
+  position: absolute;
+  left: 156px;
+  top: 235px;
+  width: 120px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  font-size: 18px;
+  color: #ffffff;
+  background-color: #3a86d6;
+  border-radius: 10px;
+  font-family: airfont;
+}
+</style>
