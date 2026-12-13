@@ -1,11 +1,58 @@
 // Bounded AIR reader state machine: graph nodes, chunk offsets, script variables, route clears & migrations.
+function normalizeProgress(progress) {
+  const out = Object.assign({}, progress || {});
+  out.dreamClear = hasAllDreamHeroines(out);
+  return out;
+}
+
+function hasAllDreamHeroines(progress) {
+  const p = progress || {};
+  return Boolean(p.misuzuClear && p.kanoClear && p.minagiClear);
+}
+
+function missingDreamHeroines(progress) {
+  const p = progress || {};
+  const missing = [];
+  if (!p.misuzuClear) missing.push('观铃');
+  if (!p.kanoClear) missing.push('佳乃');
+  if (!p.minagiClear) missing.push('美凪');
+  return missing;
+}
+
+function isRouteUnlocked(progress, routeId) {
+  const p = progress || {};
+  if (routeId === 'Dream') return true;
+  const all3 = hasAllDreamHeroines(p);
+  if (routeId === 'Summer') return all3;
+  if (routeId === 'Air') return all3 && Boolean(p.summerClear);
+  if (routeId === '初空之章') return all3 && Boolean(p.summerClear && p.airClear);
+  return true;
+}
+
+function routeUnlockHint(progress, routeId) {
+  if (!hasAllDreamHeroines(progress) && routeId !== 'Dream') {
+    return '需先完成 3 条角色线（未完成：' + missingDreamHeroines(progress).join('、') + '）';
+  }
+  if (routeId === 'Air') return '需先通关 Summer 篇';
+  if (routeId === '初空之章') return '需先通关 Air 篇真结局';
+  return '尚未解锁';
+}
+
+function resolveTitleStage(progress) {
+  const p = progress || {};
+  if (!hasAllDreamHeroines(p)) return 0;
+  if (!p.summerClear) return 1;
+  if (!p.airClear) return 2;
+  return 3;
+}
+
 function copyState(s) {
   const out = {
     format: s.format,
     node: s.node,
     index: s.index,
     flag: Object.assign({}, s.flag),
-    progress: Object.assign({}, s.progress),
+    progress: normalizeProgress(s.progress),
   };
   if (s.progression !== undefined) out.progression = s.progression;
   if (s.preview !== undefined) out.preview = s.preview;
@@ -18,7 +65,7 @@ function create(graph, progress) {
     node: graph.initial,
     index: 0,
     flag: {},
-    progress: Object.assign({}, progress || {}),
+    progress: normalizeProgress(progress),
     history: [],
     appliedNodeSets: '',
   };
@@ -129,6 +176,7 @@ function locate(graph, state) {
     }
     if (state.progression !== 'chapter' && n.complete) {
       for (let i = 0; i < n.complete.length; i++) state.progress[n.complete[i]] = true;
+      state.progress.dreamClear = hasAllDreamHeroines(state.progress);
     }
     if (n.choices && n.choices.length) {
       const visible = n.choices.filter((c) => matches(c.when, graph, state));
@@ -186,4 +234,21 @@ function previous(graph, state) {
   return locate(graph, state);
 }
 
-export { create, checkpoint, restore, migrateSaved, locate, advance, choose, skipChapter, previous, flags, matches };
+export {
+  create,
+  checkpoint,
+  restore,
+  migrateSaved,
+  locate,
+  advance,
+  choose,
+  skipChapter,
+  previous,
+  flags,
+  matches,
+  hasAllDreamHeroines,
+  missingDreamHeroines,
+  isRouteUnlocked,
+  routeUnlockHint,
+  resolveTitleStage,
+};

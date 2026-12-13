@@ -1,8 +1,8 @@
 # 《AIR》→ REDMI Watch 5 移植版 (`com.antigravity.air.rw5`)
 
-面向 **REDMI Watch 5**（`432×514` Xiaomi Vela QuickApp）的 **Visual Arts / Key《AIR》** 完整中文非官方移植工程，在严格控制在 `< 25 MB`（`24,153,441 B` / `2,605` 条目）包体上限的前提下，收录 **Dream / Summer / Air / 初空之章** 全量官方中文剧情、CG/背景/立绘、标题曲《夏影》与高清帧同步中文版 OP。
+面向 **REDMI Watch 5**（`432×514` Xiaomi Vela QuickApp）的 **Visual Arts / Key《AIR》** 完整中文非官方移植工程，在严格控制在 `< 25 MB`（`24,153,649 B` / `2,605` 条目）包体上限的前提下，收录 **Dream / Summer / Air / 初空之章** 全量官方中文剧情、CG/背景/立绘、标题曲《夏影》与高清帧同步中文版 OP。
 
-> **测试环境说明**：所有 UI、音画同步、立绘进退场、CG 鉴赏、篇章解锁与自动播放逻辑均已通过 `node:test` 全套单元测试（`9/9`）、[audit_package.py](tools/audit_package.py)（R1 内外双签名、ZIP CRC、全文件摘要、`1,714` 张图像解码、字体 0 缺字、Opus 音频头全部校验通过）及本地 Web 交互预览验证；`physicalDeviceTested: false`，尚未连接物理 REDMI Watch 5 实机测试。
+> **测试环境说明**：所有 UI、音画同步、立绘进退场、CG 鉴赏、3 角色线通关解锁逻辑与自动播放均已通过 `node:test` 全套单元测试（`10/10`）、[audit_package.py](tools/audit_package.py)（R1 内外双签名、ZIP CRC、全文件摘要、`1,714` 张图像解码、字体 0 缺字、Opus 音频头全部校验通过）及本地 Web 交互预览验证；`physicalDeviceTested: false`，尚未连接物理 REDMI Watch 5 实机测试。
 
 ---
 
@@ -27,13 +27,13 @@
 ## 核心特性
 
 - **包体、图标与编译规格**
-  - 包名 / 应用名 / 版本：`com.antigravity.air.rw5` / `AIR` / `0.2.0`（`designWidth: 432`）
-  - 签名包体积：**`24,153,441` 字节**（约 `23.03 MiB`，`< 25,000,000 B` 上限），ZIP 条目：**`2,605`**（`<= 4,100` 上限）
+  - 包名 / 应用名 / 版本：`com.antigravity.air.rw5` / `AIR` / `0.2.1`（`designWidth: 432`）
+  - 签名包体积：**`24,153,649` 字节**（约 `23.03 MiB`，`< 25,000,000 B` 上限），ZIP 条目：**`2,605`**（`<= 4,100` 上限）
   - 应用图标：[src/common/logo.png](src/common/logo.png)（`192×192` 四角透明圆形 RGBA，由独立 `AIR` Logo 与 `BGCG.PAK:bg052` 蓝天白云合成）
   - 编译器：`aiot-toolkit 1.1.0` + 原图保留打包挂钩 + R1 双层重签名
 - **完整中文剧本与原作进度流程**
   - 完整解析原作 `SCRIPT.PAK` 全部 **`26`** 个场景脚本，提取官方中文文本槽位，编译为 **`1,089`** 节点、**`49,211`** 帧（含 **`197`** 张静默 `OTHCG`/`EVENTCG` 视觉卡片、优先映射 `_zc` 中文化 `OTHCG`）、**`124`** 处分支选择与 **`15`** 个结局（Dream / Summer / Air / 初空之章，0 悬空跳转）。
-  - 标题第一枚按钮按 **`NEW GAME` → `SELECT STORY` → `START "AIR"` → `SELECT STORY`** 联动切换，点击后进入 `scenario_menu_zc`（`DREAM / SUMMER / AIR / 初空之章`）篇章选择界面。
+  - 标题第一枚按钮与篇章解锁严格对齐原作标志位：仅在完成 **观铃（`0x2f29`）/ 佳乃（`0x2f2a`）/ 美凪（`0x2f2b`）** 全部 3 条角色线真结局（所有 Dream 坏结局/普通结局均不计入通关）并达成 `0x2f26` 后，方才解锁 **Summer 篇** 并演进至 `title2a` / **`SELECT STORY`**；通关 Summer（`0x2f27`）后演进至 `title3a` / **`START "AIR"`** 并解锁 **Air 篇**；通关 Air 真结局（`0x2f28`）后演进至 `title4a` / **`SELECT STORY`** 并解锁 **初空之章**；点击标题首键先进入 `scenario_menu_zc`（`DREAM / SUMMER / AIR / 初空之章`）篇章选择界面。
   - 原作标题页 `MUSIC` / `SELECT STORY` 与设置页 OP 入口整合为二级枢纽 **`GALLERY`（「CG 鉴赏 / OP 动画 / 章节选择」）**。
 - **比例严谨的高清画面与字体子集**
   - 舞台按原作 `16:9` 严格式比 `0.3375 = 243/720` 排版，无顶部偏移裁切；按 `INIT`/`IMAGELOAD`/`DRAW` 事务语义对齐立绘进退场与 `EVENTCG` 清场。
@@ -61,7 +61,7 @@
 # 1. 提取/检查资源后重建静态子集字库
 python tools/build_font.py
 
-# 2. 运行全部单元测试（音频策略 / OP 同步时钟 / 剧本图 / 立绘 / UI，共 9 项）
+# 2. 运行全部单元测试（音频策略 / OP 同步时钟 / 剧本图 / 3 线解锁 / 立绘 / UI，共 10 项）
 node --test tests/*.test.cjs
 
 # 3. 编译并执行 R1 签名生成 .rpk / .bin
@@ -81,7 +81,7 @@ node tools/preview-server.cjs
 
 ## 安装使用
 
-可前往本仓库 [Releases](../../releases) 页面下载签名安装包 **`air-rw5-v0.2.0.rpk`**（或 **`air-rw5-v0.2.0.bin`**），结合 [SHA256SUMS.txt](SHA256SUMS.txt) 校验完整性后，通过官方小米 Vela 工具链或 REDMI Watch 5 开发者环境安装使用。
+可前往本仓库 [Releases](../../releases) 页面下载签名安装包 **`air-rw5-v0.2.1.rpk`**（或 **`air-rw5-v0.2.1.bin`**），结合 [SHA256SUMS.txt](SHA256SUMS.txt) 校验完整性后，通过官方小米 Vela 工具链或 REDMI Watch 5 开发者环境安装使用。
 
 ---
 

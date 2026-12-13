@@ -110,3 +110,58 @@ test('seen170 triggers inline OP (type=op) and preserves silent OTHCG visual car
   }
   assert.ok(silentCards >= 5, `Expected silent OTHCG visual cards in seen170, got ${silentCards}`);
 });
+
+test('original AIR 3-heroine progression unlocks Summer/title2a -> Air/title3a -> 初空之章/title4a', async () => {
+  const { engine, graph } = await loadModules();
+
+  // Bad/normal Dream endings must NOT grant dreamClear or heroine clear flags
+  const endMap = Object.fromEntries(graph.endings.map((e) => [e.id, e]));
+  for (const id of ['dream_bad', 'misuzu_bad1', 'misuzu_bad2', 'kano_bad0', 'kano_bad1', 'kano_good', 'minagi_good']) {
+    assert.deepEqual(endMap[id].complete, [], `${id} must not grant clear flag`);
+  }
+  assert.deepEqual(endMap.misuzu_true.complete, ['misuzuClear']);
+  assert.deepEqual(endMap.kano_true.complete, ['kanoClear']);
+  assert.deepEqual(endMap.minagi_true.complete, ['minagiClear']);
+  assert.deepEqual(endMap.summer_end.complete, ['summerClear']);
+  assert.deepEqual(endMap.air_true.complete, ['airClear']);
+  assert.deepEqual(endMap.hatsukoi_end.complete, ['soraClear']);
+
+  // Stale dreamClear without all 3 heroines must be stripped and keep Stage 0 + Summer locked
+  const stale = engine.create(graph, { dreamClear: true, misuzuClear: true });
+  assert.equal(stale.progress.dreamClear, false);
+  assert.equal(engine.resolveTitleStage(stale.progress), 0);
+  assert.equal(engine.isRouteUnlocked(stale.progress, 'Dream'), true);
+  assert.equal(engine.isRouteUnlocked(stale.progress, 'Summer'), false);
+  assert.equal(engine.isRouteUnlocked(stale.progress, 'Air'), false);
+  assert.equal(engine.isRouteUnlocked(stale.progress, '初空之章'), false);
+  assert.ok(engine.routeUnlockHint(stale.progress, 'Summer').includes('佳乃') && engine.routeUnlockHint(stale.progress, 'Summer').includes('美凪'));
+
+  // 2/3 heroines still Stage 0
+  const twoOfThree = { misuzuClear: true, kanoClear: true };
+  assert.equal(engine.resolveTitleStage(twoOfThree), 0);
+  assert.equal(engine.isRouteUnlocked(twoOfThree, 'Summer'), false);
+  assert.ok(engine.routeUnlockHint(twoOfThree, 'Summer').includes('美凪'));
+
+  // Completing the 3rd heroine ending inside locate() sets dreamClear & unlocks Stage 1 / Summer
+  const s3 = engine.create(graph, twoOfThree);
+  s3.node = 'seen610_000000';
+  s3.index = graph.nodes.seen610_000000.count;
+  const endLoc = engine.locate(graph, s3);
+  assert.equal(endLoc.type, 'end');
+  assert.equal(s3.progress.minagiClear, true);
+  assert.equal(s3.progress.dreamClear, true);
+  assert.equal(engine.resolveTitleStage(s3.progress), 1);
+  assert.equal(engine.isRouteUnlocked(s3.progress, 'Summer'), true);
+  assert.equal(engine.isRouteUnlocked(s3.progress, 'Air'), false);
+
+  // Summer clear unlocks Stage 2 + Air
+  const afterSummer = Object.assign({}, s3.progress, { summerClear: true });
+  assert.equal(engine.resolveTitleStage(afterSummer), 2);
+  assert.equal(engine.isRouteUnlocked(afterSummer, 'Air'), true);
+  assert.equal(engine.isRouteUnlocked(afterSummer, '初空之章'), false);
+
+  // Air true clear unlocks Stage 3 + 初空之章
+  const afterAir = Object.assign({}, afterSummer, { airClear: true });
+  assert.equal(engine.resolveTitleStage(afterAir), 3);
+  assert.equal(engine.isRouteUnlocked(afterAir, '初空之章'), true);
+});

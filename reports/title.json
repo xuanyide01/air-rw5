@@ -12,10 +12,10 @@
     {
       "stage": 0,
       "asset": "SYSCG.PAK:title1a",
-      "condition": "Initial default before clearing Dream",
+      "condition": "Initial default or <3 Dream heroines completed (requires 0x2f29 misuzu + 0x2f2a kano + 0x2f2b minagi)",
       "flagId": null,
       "buttons": {
-        "button1": "newgame_active (opens Scenario Select: DREAM active, SUMMER/AIR/初空之章 disabled)",
+        "button1": "newgame_active (opens Scenario Select: DREAM active; SUMMER/AIR/初空之章 disabled until all 3 Dream heroines clear)",
         "load": "load_active",
         "gallery": "gallery_active (secondary hub: CG鉴赏 / OP动画 / 章节选择)",
         "options": "options_active"
@@ -24,7 +24,7 @@
     {
       "stage": 1,
       "asset": "SYSCG.PAK:title2a",
-      "condition": "Dream cleared (0x2f26)",
+      "condition": "All 3 Dream heroines cleared (0x2f29 misuzuClear && 0x2f2a kanoClear && 0x2f2b minagiClear -> 0x2f26 dreamClear)",
       "flagId": "0x2f26",
       "buttons": {
         "button1": "selectstory_active (opens Scenario Select: DREAM + SUMMER active)"
@@ -33,7 +33,7 @@
     {
       "stage": 2,
       "asset": "SYSCG.PAK:title3a",
-      "condition": "Summer cleared (0x2f27)",
+      "condition": "All 3 Dream heroines + Summer cleared (0x2f2c -> 0x2f27 summerClear)",
       "flagId": "0x2f27",
       "buttons": {
         "button1": "startair_active (opens Scenario Select: DREAM + SUMMER + AIR active)"
@@ -42,7 +42,7 @@
     {
       "stage": 3,
       "asset": "SYSCG.PAK:title4a",
-      "condition": "Air cleared (0x2f28 / 0x2f38)",
+      "condition": "All 3 Dream heroines + Summer + Air true end cleared (0x2f2d -> 0x2f28 airClear)",
       "flagId": "0x2f28",
       "buttons": {
         "button1": "selectstory_active (opens Scenario Select: DREAM + SUMMER + AIR + 初空之章 all active)"

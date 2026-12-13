@@ -92,14 +92,27 @@ const HTML = `<!doctype html>
 </head>
 <body>
   <div class="header">
-    <span>《AIR》REDMI Watch 5 移植版 (432×514 · v0.2.0)</span>
+    <span>《AIR》REDMI Watch 5 移植版 (432×514 · v0.2.1)</span>
     <span id="audioBadge">screenState=TITLE | BGM=title-bgm.opus</span>
   </div>
   <div class="bezel"><div class="watch" id="app"></div></div>
   <div class="status-bar" id="infoBar">点击界面交互 · 原版标题按键 / 《夏影》BGM / 抽帧同步 OP / 自动播放 / 文字速度可调</div>
 <script type="module">
 import { graph } from '/common/graph.js';
-import { create, restore, locate, advance, choose, skipChapter, previous, checkpoint } from '/common/engine.js';
+import {
+  create,
+  restore,
+  locate,
+  advance,
+  choose,
+  skipChapter,
+  previous,
+  checkpoint,
+  hasAllDreamHeroines,
+  isRouteUnlocked,
+  routeUnlockHint,
+  resolveTitleStage,
+} from '/common/engine.js';
 import { decodeChunk } from '/common/chunk-codec.js';
 import { SCREEN_STATE, resolveScreenState } from '/common/title-music.js';
 import { makeOpeningClock } from '/common/opening.js';
@@ -111,6 +124,7 @@ const TEXT_SPEED_NAMES = { 0: '即时显示', 18: '快速逐字', 35: '标准逐
 const ROUTE_ICONS = { Dream: 'dream', Summer: 'summer', Air: 'air', 初空之章: 'hatsukoi' };
 
 let progress = JSON.parse(localStorage.getItem(PREFIX + 'progress') || '{}');
+progress.dreamClear = hasAllDreamHeroines(progress);
 let settings = Object.assign(
   { sound: true, fontSize: 24, textSpeed: 35, autoSpeed: 1 },
   JSON.parse(localStorage.getItem(PREFIX + 'settings') || '{}')
@@ -187,25 +201,19 @@ function syncAudio() {
 }
 
 function titleBg() {
-  if (progress.airClear) return '/common/ui/title4a.jpg';
-  if (progress.summerClear) return '/common/ui/title3a.jpg';
-  if (progress.dreamClear) return '/common/ui/title2a.jpg';
+  const st = resolveTitleStage(progress);
+  if (st === 3) return '/common/ui/title4a.jpg';
+  if (st === 2) return '/common/ui/title3a.jpg';
+  if (st === 1) return '/common/ui/title2a.jpg';
   return '/common/ui/title1a.jpg';
 }
 
 function resolveTitleStartBtn(p) {
-  if (p.airClear) return '/common/ui/btn/selectstory_active.png';
-  if (p.summerClear) return '/common/ui/btn/startair_active.png';
-  if (p.dreamClear) return '/common/ui/btn/selectstory_active.png';
+  const st = resolveTitleStage(p);
+  if (st === 3) return '/common/ui/btn/selectstory_active.png';
+  if (st === 2) return '/common/ui/btn/startair_active.png';
+  if (st === 1) return '/common/ui/btn/selectstory_active.png';
   return '/common/ui/btn/newgame_active.png';
-}
-
-function isRouteUnlocked(id) {
-  if (id === 'Dream') return true;
-  if (id === 'Summer') return !!(progress.dreamClear || progress.summerClear || progress.airClear);
-  if (id === 'Air') return !!(progress.summerClear || progress.airClear);
-  if (id === '初空之章') return !!(progress.airClear || progress.soraClear);
-  return true;
 }
 
 function formatDateLabel(raw) {
@@ -308,6 +316,7 @@ async function renderLocation() {
   clearReadingTimers();
   const loc = locate(graph, session);
   Object.assign(progress, session.progress || {});
+  progress.dreamClear = hasAllDreamHeroines(progress);
   localStorage.setItem(PREFIX + 'progress', JSON.stringify(progress));
   if (loc.type === 'op') {
     startOpening(false);
@@ -349,11 +358,10 @@ function draw() {
     return;
   }
   if (mode === 'scenario') {
-    const hints = { Summer: '需先通关 Dream 篇', Air: '需先通关 Summer 篇', 初空之章: '需先通关 Air 篇' };
     const rows = graph.routes.map((r, idx) => {
-      const unlocked = isRouteUnlocked(r.id);
+      const unlocked = isRouteUnlocked(progress, r.id);
       const slug = ROUTE_ICONS[r.id] || 'dream';
-      return '<div class="scenario-btn" data-scen="' + idx + '" title="' + (unlocked ? r.title : (hints[r.id] || '')) + '"><img src="/common/ui/btn/story_' + slug + '_' + (unlocked ? 'active' : 'disabled') + '.png"/></div>';
+      return '<div class="scenario-btn" data-scen="' + idx + '" title="' + (unlocked ? r.title : routeUnlockHint(progress, r.id)) + '"><img src="/common/ui/btn/story_' + slug + '_' + (unlocked ? 'active' : 'disabled') + '.png"/></div>';
     }).join('');
     root.innerHTML = '<div class="panel"><div class="ptitle">篇章选择</div><div class="divider"></div>' +
       '<div class="scenario-list">' + rows + '</div>' +
@@ -396,15 +404,15 @@ function draw() {
   }
   if (mode === 'directory') {
     const list = !dirRoute
-      ? graph.routes.map(r => ({ label: r.title, route: r.id, iconKey: ROUTE_ICONS[r.id] || 'dream' }))
-      : graph.chapters.filter(c => c.route === dirRoute).map(c => ({ label: c.title, node: c.node }));
+      ? graph.routes.map(r => ({ label: r.title, route: r.id, iconKey: ROUTE_ICONS[r.id] || 'dream', unlocked: isRouteUnlocked(progress, r.id) }))
+      : graph.chapters.filter(c => c.route === dirRoute).map(c => ({ label: c.title, node: c.node, unlocked: isRouteUnlocked(progress, dirRoute) }));
     const pages = Math.max(1, Math.ceil(list.length / 4));
     dirPage = Math.max(0, Math.min(pages - 1, dirPage));
     const slice = list.slice(dirPage * 4, dirPage * 4 + 4);
     root.innerHTML = '<div class="panel"><div class="ptitle">' + (dirRoute || '篇章目录') + '</div><div class="divider"></div><div class="psub">第 ' + (dirPage+1) + '/' + pages + ' 页</div>' +
       '<div class="list">' + slice.map((it, idx) =>
         it.iconKey
-          ? '<div class="dir-card" data-dir="' + (dirPage*4+idx) + '"><img src="/common/ui/btn/story_' + it.iconKey + '_active.png"/></div>'
+          ? '<div class="dir-card" data-dir="' + (dirPage*4+idx) + '"><img src="/common/ui/btn/story_' + it.iconKey + '_' + (it.unlocked ? 'active' : 'disabled') + '.png"/></div>'
           : '<div class="mbtn" data-dir="' + (dirPage*4+idx) + '">' + it.label + '</div>'
       ).join('') + '</div>' +
       '<div class="pager"><button class="pbtn" data-act="dprev">‹ 上页</button><button class="pbtn" data-act="dback">返回</button><button class="pbtn" data-act="dnext">下页 ›</button></div></div>';
@@ -479,10 +487,9 @@ document.getElementById('app').addEventListener('click', async (e) => {
   if (el.dataset.scen !== undefined) {
     const r = graph.routes[Number(el.dataset.scen)];
     if (!r) return;
-    if (!isRouteUnlocked(r.id)) {
-      const hints = { Summer: '需先通关 Dream 篇', Air: '需先通关 Summer 篇', 初空之章: '需先通关 Air 篇' };
+    if (!isRouteUnlocked(progress, r.id)) {
       const bar = document.getElementById('infoBar');
-      if (bar) bar.textContent = r.title + '：' + (hints[r.id] || '尚未解锁');
+      if (bar) bar.textContent = r.title + '：' + routeUnlockHint(progress, r.id);
       return;
     }
     session = create(graph, progress);
@@ -495,8 +502,19 @@ document.getElementById('app').addEventListener('click', async (e) => {
   }
   if (el.dataset.dir !== undefined) {
     const i = Number(el.dataset.dir);
-    if (!dirRoute) { dirRoute = graph.routes[i].id; dirPage = 0; draw(); }
-    else {
+    if (!dirRoute) {
+      const r = graph.routes[i];
+      if (!r) return;
+      if (!isRouteUnlocked(progress, r.id)) {
+        const bar = document.getElementById('infoBar');
+        if (bar) bar.textContent = r.title + '：' + routeUnlockHint(progress, r.id);
+        return;
+      }
+      dirRoute = r.id;
+      dirPage = 0;
+      draw();
+    } else {
+      if (!isRouteUnlocked(progress, dirRoute)) return;
       const ch = graph.chapters.filter(c => c.route === dirRoute)[i];
       session = create(graph, progress); session.node = ch.node; session.progression = 'chapter'; subOrigin = 'game'; await renderLocation();
     }

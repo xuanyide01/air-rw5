@@ -21,7 +21,7 @@
   "worstCaseActiveTexturesRGBA": 1242288,
   "maxStoryChunkBytes": 28672,
   "chunkCapBytes": 28672,
-  "graphJsBytes": 281422,
+  "graphJsBytes": 281128,
   "openingJsBytes": 11714,
   "fontBytes": 916432,
   "estimatedPeakWorkingSetMB": 10.09

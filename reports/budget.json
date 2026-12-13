@@ -20,11 +20,11 @@
     },
     "uiAssets": {
       "count": 39,
-      "bytes": 299738
+      "bytes": 414290
     },
     "storyAndGraph": {
       "count": 810,
-      "bytes": 5132596
+      "bytes": 5132302
     },
     "subsetFont": {
       "count": 1,
@@ -46,8 +46,8 @@
       "bytes": 250000
     }
   },
-  "estimatedRawTotalBytes": 28450280,
-  "estimatedTotalBytes": 28450280,
+  "estimatedRawTotalBytes": 28564538,
+  "estimatedTotalBytes": 28564538,
   "estimatedEntries": 2540,
   "withinEntryCap": true,
   "degradeOrderIfExceeded": [

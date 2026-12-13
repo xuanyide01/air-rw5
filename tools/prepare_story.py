@@ -75,16 +75,16 @@ SCENE_META = {
 }
 
 ENDING_META = {
-    ("seen444", 22870): ("dream_bad", "Dream · 旅途未竟", ["dreamClear"]),
-    ("seen241", 289008): ("misuzu_bad1", "观铃线 · 遥远的天空", ["dreamClear"]),
-    ("seen241", 354840): ("misuzu_bad2", "观铃线 · 梦的余温", ["dreamClear"]),
-    ("seen241", 415282): ("misuzu_true", "观铃线 · Dream Ending", ["dreamClear", "misuzuClear"]),
-    ("seen285", 77772): ("kano_bad0", "佳乃线 · 迷途", ["dreamClear"]),
-    ("seen501", 289474): ("kano_bad1", "佳乃线 · 寂静风铃", ["dreamClear"]),
-    ("seen501", 354776): ("kano_good", "佳乃线 · 微风轻拂", ["dreamClear"]),
-    ("seen501", 483426): ("kano_true", "佳乃线 · Kano Ending", ["dreamClear", "kanoClear"]),
-    ("seen607", 261632): ("minagi_good", "美凪线 · 纸飞机", ["dreamClear"]),
-    ("seen610", 295948): ("minagi_true", "美凪线 · Minagi Ending", ["dreamClear", "minagiClear"]),
+    ("seen444", 22870): ("dream_bad", "Dream · 旅途未竟", []),
+    ("seen241", 289008): ("misuzu_bad1", "观铃线 · 遥远的天空", []),
+    ("seen241", 354840): ("misuzu_bad2", "观铃线 · 梦的余温", []),
+    ("seen241", 415282): ("misuzu_true", "观铃线 · Dream Ending", ["misuzuClear"]),
+    ("seen285", 77772): ("kano_bad0", "佳乃线 · 迷途", []),
+    ("seen501", 289474): ("kano_bad1", "佳乃线 · 寂静风铃", []),
+    ("seen501", 354776): ("kano_good", "佳乃线 · 微风轻拂", []),
+    ("seen501", 483426): ("kano_true", "佳乃线 · Kano Ending", ["kanoClear"]),
+    ("seen607", 261632): ("minagi_good", "美凪线 · 纸飞机", []),
+    ("seen610", 295948): ("minagi_true", "美凪线 · Minagi Ending", ["minagiClear"]),
     ("seen703", 119682): ("summer_end", "Summer · Summer Ending", ["summerClear"]),
     ("seen163", 10550): ("air_bad", "Air · 无缘之夏", []),
     ("seen203", 255008): ("air_mid", "Air · 夏日未半", []),
@@ -620,9 +620,9 @@ def main():
 
     routes = [
         {"id": "Dream", "title": "Dream 篇", "entry": "seen170_000000", "unlockCondition": "初始解锁"},
-        {"id": "Summer", "title": "Summer 篇", "entry": "seen700_000000", "unlockCondition": "Dream 篇通关解锁"},
-        {"id": "Air", "title": "Air 篇", "entry": "seen163_000000", "unlockCondition": "Summer 篇通关解锁"},
-        {"id": "初空之章", "title": "初空之章", "entry": "seen800_000000", "unlockCondition": "Air 篇通关解锁"},
+        {"id": "Summer", "title": "Summer 篇", "entry": "seen700_000000", "unlockCondition": "完成观铃 / 佳乃 / 美凪 3 条角色线真结局解锁"},
+        {"id": "Air", "title": "Air 篇", "entry": "seen163_000000", "unlockCondition": "通关 Summer 篇解锁"},
+        {"id": "初空之章", "title": "初空之章", "entry": "seen800_000000", "unlockCondition": "通关 Air 篇真结局解锁"},
     ]
 
     graph = {

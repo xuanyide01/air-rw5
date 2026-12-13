@@ -277,7 +277,20 @@ import audio from '@system.audio';
 import { makeTitleMusic, resolveScreenState } from '../../common/title-music.js';
 import { makeOpeningClock } from '../../common/opening.js';
 import { graph } from '../../common/graph.js';
-import { create, checkpoint, restore, locate, advance, choose, skipChapter, previous } from '../../common/engine.js';
+import {
+  create,
+  checkpoint,
+  restore,
+  locate,
+  advance,
+  choose,
+  skipChapter,
+  previous,
+  hasAllDreamHeroines,
+  isRouteUnlocked as checkRouteUnlocked,
+  routeUnlockHint,
+  resolveTitleStage,
+} from '../../common/engine.js';
 import { createSpriteMachine } from '../../common/sprite-machine.js';
 import { decodeChunk } from '../../common/chunk-codec.js';
 import { autoSpeeds, autoWait } from '../../common/auto-reader.js';
@@ -299,18 +312,18 @@ function displayPreview(value, limit) {
 }
 
 function resolveTitleBackground(progress) {
-  const p = progress || {};
-  if (p.airClear) return '/common/ui/title4a.jpg';
-  if (p.summerClear) return '/common/ui/title3a.jpg';
-  if (p.dreamClear) return '/common/ui/title2a.jpg';
+  const st = resolveTitleStage(progress);
+  if (st === 3) return '/common/ui/title4a.jpg';
+  if (st === 2) return '/common/ui/title3a.jpg';
+  if (st === 1) return '/common/ui/title2a.jpg';
   return '/common/ui/title1a.jpg';
 }
 
 function resolveTitleStartBtn(progress) {
-  const p = progress || {};
-  if (p.airClear) return '/common/ui/btn/selectstory_active.png';
-  if (p.summerClear) return '/common/ui/btn/startair_active.png';
-  if (p.dreamClear) return '/common/ui/btn/selectstory_active.png';
+  const st = resolveTitleStage(progress);
+  if (st === 3) return '/common/ui/btn/selectstory_active.png';
+  if (st === 2) return '/common/ui/btn/startair_active.png';
+  if (st === 1) return '/common/ui/btn/selectstory_active.png';
   return '/common/ui/btn/newgame_active.png';
 }
 
@@ -452,6 +465,7 @@ export default {
         try {
           const p = JSON.parse(data || '{}');
           this._progress = p && typeof p === 'object' ? p : {};
+          this._progress.dreamClear = hasAllDreamHeroines(this._progress);
           this._viewedCgs = this._progress.viewedCgs && typeof this._progress.viewedCgs === 'object' ? this._progress.viewedCgs : {};
           this._progressReady = true;
           this.loading = false;
@@ -659,10 +673,16 @@ export default {
     let changed = false;
     for (let i = 0; i < CLEAR_KEYS.length; i++) {
       const k = CLEAR_KEYS[i];
-      if (!!p[k] !== !!cur[k]) {
+      if (k === 'dreamClear') continue;
+      if (p[k] && !cur[k]) {
         cur[k] = true;
         changed = true;
       }
+    }
+    const nextDream = hasAllDreamHeroines(cur);
+    if (!!cur.dreamClear !== nextDream) {
+      cur.dreamClear = nextDream;
+      changed = true;
     }
     if (!changed) return;
     this._progressDirty = true;
@@ -1389,12 +1409,6 @@ export default {
   },
 
   refreshScenarioSelect() {
-    const hints = {
-      Dream: '',
-      Summer: '需先通关 Dream 篇',
-      Air: '需先通关 Summer 篇',
-      初空之章: '需先通关 Air 篇',
-    };
     const defaultEntries = {
       Dream: 'seen170_000000',
       Summer: 'seen700_000000',
@@ -1409,7 +1423,7 @@ export default {
         title: r.title,
         entry: r.entry || defaultEntries[r.id] || graph.initial,
         unlocked,
-        hint: hints[r.id] || '尚未解锁',
+        hint: routeUnlockHint(this._progress, r.id),
         icon: '/common/ui/btn/story_' + slug + '_' + (unlocked ? 'active' : 'disabled') + '.png',
       };
     });
@@ -1435,12 +1449,7 @@ export default {
   },
 
   isRouteUnlocked(routeId) {
-    const p = this._progress || {};
-    if (routeId === 'Dream') return true;
-    if (routeId === 'Summer') return !!(p.dreamClear || p.summerClear || p.airClear);
-    if (routeId === 'Air') return !!(p.summerClear || p.airClear);
-    if (routeId === '初空之章') return !!(p.airClear || p.soraClear);
-    return true;
+    return checkRouteUnlocked(this._progress, routeId);
   },
 
   refreshDirectory() {
@@ -1481,6 +1490,10 @@ export default {
   pickDirectory(index) {
     const item = this.directoryRows[index];
     if (!item) return;
+    if (!item.unlocked) {
+      this.toast(routeUnlockHint(this._progress, item.route || this._directoryRoute));
+      return;
+    }
     if (item.route) {
       this._directoryRoute = item.route;
       this._directoryPage = 0;

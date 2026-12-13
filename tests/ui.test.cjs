@@ -12,6 +12,10 @@ test('index.ux has 4-stage title start button, scenario select flow, borderless 
   assert.ok(ux.includes('/common/ui/btn/newgame_active.png') && ux.includes('/common/ui/btn/selectstory_active.png') && ux.includes('/common/ui/btn/startair_active.png'));
   assert.ok(ux.includes('/common/ui/btn/load_active.png') && ux.includes('/common/ui/btn/gallery_active.png') && ux.includes('/common/ui/btn/options_active.png'));
   assert.ok(ux.includes("mode === 'scenario'") && ux.includes('pickScenario') && ux.includes('refreshScenarioSelect'));
+  assert.ok(ux.includes('resolveTitleStage') && ux.includes('hasAllDreamHeroines') && ux.includes('routeUnlockHint'));
+  const pickDirStart = ux.indexOf('pickDirectory(index)');
+  const pickDirEnd = ux.indexOf('previousDirectoryPage()');
+  assert.ok(ux.slice(pickDirStart, pickDirEnd).includes('!item.unlocked'), 'Directory picker must enforce route unlock gate');
   assert.ok(ux.includes("'/common/ui/btn/story_'") && ux.includes("? 'active' : 'disabled'"));
   assert.ok(!ux.includes('<text class="title-status">'), 'Title must not show status/music subtitle');
   assert.ok(!ux.includes('music_active.png') && !ux.includes('btnSelectStorySrc'), 'Title must not show MUSIC or old btnSelectStorySrc');
